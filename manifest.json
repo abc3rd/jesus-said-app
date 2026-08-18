@@ -1,0 +1,16 @@
+{
+  "name": "Jesus Said",
+  "short_name": "Jesus Said",
+  "description": "A red-letter collection of the words of Jesus, gathered by hand.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ECE1C6",
+  "theme_color": "#ECE1C6",
+  "icons": [
+    { "src": "icon-192.svg", "sizes": "192x192", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon-512.svg", "sizes": "512x512", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon-512.svg", "sizes": "512x512", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
