@@ -85,6 +85,38 @@ function shareVerse(v) {
   }
 }
 
+
+// ---------- Cross-reference + reflection (paraphrased, no AA text quoted) ----------
+const REFLECTIONS=[
+ [/forgive|forgiveness/i,['Matthew 6:14','Luke 17:3','Colossians 3:13'],'Letting go of an old hurt can free the person carrying it. Forgiveness is a practice, not a feeling we wait for.','Pause. Name one resentment quietly, wish that person well, and do one kind thing today.'],
+ [/pray|prayer/i,['Matthew 6:6','Luke 11:9','Philippians 4:6'],'A few honest, quiet minutes can settle the mind better than forcing an answer. Ask, listen, then take the next right step.','Sit still for one minute. Breathe slowly, say what is true, and listen before you act.'],
+ [/fear|afraid|troubled/i,['Isaiah 41:10','John 14:27','Psalm 56:3'],'Courage is not the absence of fear; it is moving gently through it, one day and sometimes one hour at a time.','Name the fear out loud to a trusted person. Then do the smallest next thing.'],
+ [/love|charity/i,['John 13:34','1 Corinthians 13:4','1 John 4:19'],'Love shows up as patience, kindness, and service to the person right in front of us.','Do one useful, unseen kindness for somebody today. Expect nothing back.'],
+ [/humble|servant|least|meek/i,['Matthew 20:26','Philippians 2:3','Micah 6:8'],'Humility is not thinking less of ourselves; it is thinking of ourselves less, and letting service lead.','Ask how you can be useful today, then listen more than you talk.'],
+ [/give|lend|treasure|rich/i,['Luke 6:38','Acts 20:35','Proverbs 11:25'],'What we give away freely has a way of keeping us free. Generosity loosens the grip of fear and scarcity.','Give time, attention, or help today without keeping score.'],
+ [/judge|condemn|hypocrite/i,['Matthew 7:1','Romans 14:13','James 4:11'],'Taking our own inventory first keeps us honest and kind. We can clean our side of the street and leave others to theirs.','Before reacting, ask: what is my part? Make one small amends if one is owed.'],
+ [/peace|rest|weary|burden/i,['Matthew 11:28','John 14:27','Psalm 46:10'],'Peace often comes from surrendering what we cannot control and doing only what is ours to do today.','Write down what you can control and what you cannot. Act on the first list only.'],
+ [/faith|believe|trust/i,['Matthew 17:20','Hebrews 11:1','Mark 9:24'],'Faith can be as small as willingness: showing up, asking for help, and trusting the process one day at a time.','Take one step you have been putting off, and tell a friend you took it.'],
+ [/repent|sin|lost|prodigal/i,['Luke 15:7','Acts 3:19','Psalm 51:10'],'A fresh start begins with honesty. Admitting where we went wrong opens the door to change and repair.','Tell one trusted person the truth about one thing, and make a plan to set it right.'],
+ [/light|darkness/i,['John 8:12','Matthew 5:14','Psalm 119:105'],'Bringing things into the light takes away their power. Honesty with ourselves and one other person is a beginning.','Share one hidden worry with a trusted person today.'],
+ [/life|eternal|born again/i,['John 10:10','John 3:16','Romans 6:23'],'A new life is built in daily practices: gratitude, honesty, fellowship, and service, repeated quietly.','List three things you are grateful for, and reach out to one person.'],
+ [/kingdom|heaven/i,['Matthew 6:33','Luke 17:21','Romans 14:17'],'Seeking first what is right and good puts the rest of life in its proper order, one day at a time.','Choose one right thing over one easy thing today.'],
+ [/blessed|mercy|merciful/i,['Matthew 5:7','Micah 6:8','Luke 6:36'],'Mercy received becomes mercy given. Gratitude grows when we pass along the help we were given.','Thank somebody who helped you, and help somebody else in return.'],
+ [/truth|free/i,['John 8:32','John 14:6','Ephesians 4:15'],'The truth, faced honestly and spoken kindly, sets people free a little more each day.','Say one true, kind thing you have been avoiding.'],
+ [/follow|disciple|cross/i,['Matthew 16:24','Luke 9:23','John 12:26'],'Change is a daily walk, not a single decision. Small faithful steps, repeated, become a new way of living.','Pick one small practice for today and keep it simple.'],
+];
+const DEFAULT_REFLECTION=[['Psalm 118:24','Lamentations 3:22','Philippians 4:8'],'Gratitude for this one day is enough to begin. We do not have to solve the whole future before breakfast.','Name three good things from the last 24 hours, and do one useful thing for another person.'];
+function renderCrossRef(v){
+  const hit=REFLECTIONS.find(r=>r[0].test(v.text))||null;
+  const refs=hit?hit[1]:DEFAULT_REFLECTION[0];
+  const idea=hit?hit[2]:DEFAULT_REFLECTION[1];
+  const ritual=hit?hit[3]:DEFAULT_REFLECTION[2];
+  const list=$('#cross-ref-list'); if(!list) return;
+  list.innerHTML=refs.map(r=>'<div>• <a href="https://www.biblegateway.com/passage/?search='+encodeURIComponent(r)+'&version=KJV" target="_blank" rel="noopener">'+r+'</a></div>').join('');
+  $('#reflection-text').textContent=idea;
+  $('#reflection-ritual').textContent='Today’s practice: '+ritual;
+}
+
 // ---------- Today view ----------
 
 function renderToday(override) {
@@ -103,6 +135,7 @@ function renderToday(override) {
   $('#today-share-btn').onclick = () => shareVerse(v);
   $('#today-listen-btn').onclick = () => speakVerse(v);
   $('#today-card-btn').onclick = () => shareCard(v);
+  renderCrossRef(v);
   $('#today-another-btn').onclick = () => renderToday(VERSES[Math.floor(Math.random()*VERSES.length)]);
 }
 
