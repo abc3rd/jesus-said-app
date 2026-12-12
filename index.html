@@ -56,6 +56,23 @@
     <div class="lang-toggle" role="group" aria-label="Language / Idioma"><button id="lang-en" class="lang-btn" aria-pressed="true">English</button><button id="lang-es" class="lang-btn" aria-pressed="false">Español</button></div>
   </header>
 
+  <section id="subscribe-card" class="subscribe-card" aria-label="Subscribe to THRONED">
+    <div class="subscribe-eyebrow" data-i18n="subEyebrow">Free daily hope</div>
+    <h2 data-i18n="subTitle">Subscribe to THRONED</h2>
+    <p data-i18n="subCopy">One red-letter verse, a little hope and humor, every morning. Free — given freely.</p>
+    <form id="subscribe-form" novalidate>
+      <label><span data-i18n="subName">Your name</span><input id="sub-name" name="name" type="text" autocomplete="name" maxlength="120"></label>
+      <label><span data-i18n="subEmail">Email</span><input id="sub-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" placeholder="you@example.com"></label>
+      <label><span data-i18n="subPhone">Phone (optional)</span><input id="sub-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="32"></label>
+      <input id="sub-website" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" class="sub-honeypot">
+      <label class="sub-consent"><input id="sub-consent" type="checkbox" required><span data-i18n="subConsent">Yes, send me the daily verse and hope messages. I can unsubscribe anytime.</span></label>
+      <button type="submit" class="subscribe-btn" data-i18n="subBtn">Subscribe free</button>
+      <div id="subscribe-msg" class="subscribe-msg" aria-live="polite"></div>
+      <button type="button" id="subscribe-skip" class="subscribe-skip" data-i18n="subSkip">Continue without subscribing</button>
+      <div class="subscribe-privacy" data-i18n="subPrivacy">We keep your contact private, never sell it, and only message with your permission.</div>
+    </form>
+  </section>
+
   <div class="gift-banner">
     <div class="gift-title" data-i18n="giftTitle">A free gift — thank you for believing</div>
     <div class="gift-copy" data-i18n="giftCopy">The foundation is the words of Jesus. One verse a day, free to share. No cost, no sign-up. Given freely — pass it on.</div>
@@ -205,7 +222,7 @@
     </section>
   </main>
 
-  <footer class="app-footer">Free forever · No sign-up · <a href="https://omegaui.com/support">Help</a> · <a href="https://t.me/glytch_omega">Telegram</a><br>What Jesus said, in red letters (KJV) · Hope and Humor daily · An Omega UI gift · Given freely</footer>
+  <footer class="app-footer">Free forever · Subscribe free · <a href="https://omegaui.com/support">Help</a> · <a href="https://t.me/glytch_omega">Telegram</a><br>What Jesus said, in red letters (KJV) · Hope and Humor daily · An Omega UI gift · Given freely</footer>
   <div class="toast" id="toast"></div>
 </div>
 <script src="app.js"></script>

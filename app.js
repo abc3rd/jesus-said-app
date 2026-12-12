@@ -49,13 +49,24 @@ const STRINGS = {
     manifestoEyebrow: 'A little manifesto',
     todayFooter: 'One verse a day, a little hope, a little humor — pass it on to one person.',
     giftTitle: 'A free gift — thank you for believing',
-    giftCopy: 'The foundation is the words of Jesus. One verse a day, free to share. No cost, no sign-up. Given freely — pass it on.',
+    giftCopy: 'The foundation is the words of Jesus. One verse a day, free to share. No cost. Given freely — pass it on.',
     shareJesus: 'Share Jesus Said', openThroned: 'Open THRONED',
     greekSummary: 'Original Greek', greekListen: '▶ Listen in Greek',
     greekSource: 'Greek Textus Receptus (public domain) · transliteration is a pronunciation guide',
     verseSource: 'King James Version · red-letter words of Jesus',
     loading: 'Loading today’s verse…',
-    footer: 'Free forever · No sign-up · Help · Telegram — Hope and Humor daily · An Omega UI gift · Given freely',
+    footer: 'Free forever · Subscribe free · Help · Telegram — Hope and Humor daily · An Omega UI gift · Given freely',
+    subEyebrow: 'Free daily hope', subTitle: 'Subscribe to THRONED',
+    subCopy: 'One red-letter verse, a little hope and humor, every morning. Free — given freely.',
+    subName: 'Your name', subEmail: 'Email', subPhone: 'Phone (optional)',
+    subConsent: 'Yes, send me the daily verse and hope messages. I can unsubscribe anytime.',
+    subBtn: 'Subscribe free', subSkip: 'Continue without subscribing',
+    subPrivacy: 'We keep your contact private, never sell it, and only message with your permission.',
+    subThanks: 'Thank you — you are subscribed. See you in the morning. 💜',
+    subAlready: 'You are already subscribed — thank you. 💜',
+    subBadEmail: 'Please enter a valid email.', subNeedConsent: 'Please check the consent box.',
+    subError: 'That did not go through — please try again in a moment.',
+    swipeHint: 'Swipe verse: ← share · listen →',
     notePlaceholder: 'Today I am grateful for… / Today I need… / Today I learned…',
   },
   es: {
@@ -84,13 +95,24 @@ const STRINGS = {
     manifestoEyebrow: 'Un pequeño manifiesto',
     todayFooter: 'Un versículo al día, un poco de esperanza, un poco de humor: pásalo a una persona.',
     giftTitle: 'Un regalo gratis: gracias por creer',
-    giftCopy: 'El fundamento son las palabras de Jesús. Un versículo al día, gratis para compartir. Sin costo, sin registro. Dado libremente: pásalo.',
+    giftCopy: 'El fundamento son las palabras de Jesús. Un versículo al día, gratis para compartir. Sin costo. Dado libremente: pásalo.',
     shareJesus: 'Compartir Jesus Said', openThroned: 'Abrir THRONED',
     greekSummary: 'Griego original', greekListen: '▶ Escuchar en griego',
     greekSource: 'Textus Receptus griego (dominio público) · la transliteración es una guía de pronunciación',
     verseSource: 'Reina-Valera 1909 · palabras de Jesús en letras rojas',
     loading: 'Cargando el versículo de hoy…',
-    footer: 'Gratis para siempre · Sin registro · Ayuda · Telegram — Esperanza y Humor diario · Un regalo de Omega UI · Dado libremente',
+    footer: 'Gratis para siempre · Suscripción gratis · Ayuda · Telegram — Esperanza y Humor diario · Un regalo de Omega UI · Dado libremente',
+    subEyebrow: 'Esperanza diaria gratis', subTitle: 'Suscríbete a THRONED',
+    subCopy: 'Un versículo de letras rojas, un poco de esperanza y humor, cada mañana. Gratis — dado libremente.',
+    subName: 'Tu nombre', subEmail: 'Correo electrónico', subPhone: 'Teléfono (opcional)',
+    subConsent: 'Sí, envíenme el versículo diario y mensajes de esperanza. Puedo cancelar cuando quiera.',
+    subBtn: 'Suscribirme gratis', subSkip: 'Continuar sin suscribirme',
+    subPrivacy: 'Mantenemos tu contacto privado, nunca lo vendemos y solo escribimos con tu permiso.',
+    subThanks: 'Gracias — ya estás suscrito. Nos vemos en la mañana. 💜',
+    subAlready: 'Ya estás suscrito — gracias. 💜',
+    subBadEmail: 'Por favor escribe un correo válido.', subNeedConsent: 'Por favor marca la casilla de consentimiento.',
+    subError: 'No se pudo enviar — inténtalo de nuevo en un momento.',
+    swipeHint: 'Desliza el versículo: ← compartir · escuchar →',
     notePlaceholder: 'Hoy estoy agradecido por… / Hoy necesito… / Hoy aprendí…',
   },
 };
@@ -332,7 +354,94 @@ function initPersonalNote() {
   };
 }
 
+
+// Subscribe registration: first-visit card, skip keeps the gift free,
+// choice remembered on this phone. Server stores; nothing is sent from here.
+function initSubscribe() {
+  const card = $('#subscribe-card');
+  if (!card) return;
+  let choice = null;
+  try { choice = localStorage.getItem('throned-subscribe'); } catch (e) { /* private mode */ }
+  if (choice) { card.hidden = true; return; }
+  const form = $('#subscribe-form');
+  const msg = $('#subscribe-msg');
+  const skip = $('#subscribe-skip');
+  if (skip) skip.onclick = () => {
+    try { localStorage.setItem('throned-subscribe', 'skipped'); } catch (e) { /* private mode */ }
+    card.classList.add('sub-done');
+    setTimeout(() => { card.hidden = true; }, 350);
+  };
+  if (!form) return;
+  form.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const dict = STRINGS[LANG];
+    const email = ($('#sub-email') || {}).value || '';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) { msg.textContent = dict.subBadEmail; return; }
+    if (!$('#sub-consent').checked) { msg.textContent = dict.subNeedConsent; return; }
+    const btn = form.querySelector('.subscribe-btn');
+    btn.disabled = true;
+    try {
+      const r = await fetch('/api/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: $('#sub-name').value, email, phone: $('#sub-phone').value,
+          consent: true, lang: LANG, website: $('#sub-website').value,
+        }),
+      });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok || !d.ok) throw new Error('subscribe');
+      try { localStorage.setItem('throned-subscribe', 'subscribed'); } catch (e) { /* private mode */ }
+      form.innerHTML = `<div class="subscribe-thanks">${d.already ? dict.subAlready : dict.subThanks}</div>`;
+      if (navigator.vibrate) navigator.vibrate([12, 40, 12]);
+    } catch (e) {
+      msg.textContent = dict.subError;
+      btn.disabled = false;
+    }
+  });
+}
+
+// Quick-press / quick-swipe feel: instant haptic tick on buttons,
+// swipe verse card (left share, right listen), swipe hope panel for
+// another note, swipe the language toggle to flip English/Español.
+// Swiping never changes the verse — same verse for everybody.
+function addSwipe(el, onLeft, onRight) {
+  if (!el) return;
+  let x0 = null; let y0 = null;
+  el.addEventListener('touchstart', (e) => {
+    x0 = e.changedTouches[0].clientX; y0 = e.changedTouches[0].clientY;
+  }, { passive: true });
+  el.addEventListener('touchend', (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    const dy = e.changedTouches[0].clientY - y0;
+    x0 = null;
+    if (Math.abs(dx) < 56 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+    if (navigator.vibrate) navigator.vibrate(10);
+    if (dx < 0 && onLeft) onLeft();
+    if (dx > 0 && onRight) onRight();
+  }, { passive: true });
+}
+function initFeel() {
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('button, .pill-btn, .coupon-card') && navigator.vibrate) navigator.vibrate(6);
+  }, { passive: true });
+  addSwipe($('.verse-card'), shareDaily, speakVerse);
+  addSwipe($('#hope-humor'), () => { noteOffset = (noteOffset + 1) % 31; loadDaily(); }, shareDaily);
+  addSwipe($('.lang-toggle'), () => setLang('es'), () => setLang('en'));
+  const extra = $('.today-extra');
+  if (extra && !$('#swipe-hint')) {
+    const hint = document.createElement('div');
+    hint.id = 'swipe-hint'; hint.className = 'swipe-hint';
+    hint.setAttribute('data-i18n', 'swipeHint');
+    hint.textContent = STRINGS[LANG].swipeHint;
+    extra.after(hint);
+  }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+  initSubscribe();
+  initFeel();
   initMood();
   initPersonalNote();
   loadDaily();
