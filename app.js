@@ -121,7 +121,8 @@ async function loadDaily() {
   } catch (e) {
     try {
       const cached = JSON.parse(localStorage.getItem('hope-humor-daily') || 'null');
-      if (cached) { renderDaily(cached); showToast('Showing your last daily verse'); return; }
+      const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
+      if (cached && cached.date === today) { renderDaily(cached); showToast('Showing today’s verse — you are offline'); return; }
     } catch (err) { /* no cache */ }
     $('#today-text').textContent = 'Today’s verse is on its way. Please refresh in a moment.';
     $('#today-ref').textContent = '';
@@ -209,5 +210,35 @@ document.addEventListener('DOMContentLoaded', () => {
       showToast('Morning verse on — same verse for everybody');
     } else showToast('Notifications off — open the app each morning');
   });
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sw.js').then((reg) => reg.update()).catch(() => {});
+  }
+  initInstallPrompt();
 });
+
+// PWA install: capture the browser prompt, offer one clear install button.
+// iPhone has no prompt event, so the on-page note covers Add to Home Screen.
+let deferredInstallPrompt = null;
+function initInstallPrompt() {
+  const btn = $('#install-app-btn');
+  if (!btn) return;
+  const standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+  if (standalone) { btn.hidden = true; return; }
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    btn.hidden = false;
+  });
+  window.addEventListener('appinstalled', () => {
+    deferredInstallPrompt = null;
+    btn.hidden = true;
+    showToast('THRONED installed — see you in the morning');
+  });
+  btn.onclick = async () => {
+    if (!deferredInstallPrompt) return;
+    deferredInstallPrompt.prompt();
+    try { await deferredInstallPrompt.userChoice; } catch (e) { /* dismissed */ }
+    deferredInstallPrompt = null;
+    btn.hidden = true;
+  };
+}

@@ -1,6 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
-  <rect width="192" height="192" rx="36" fill="#ECE1C6"/>
-  <rect x="10" y="10" width="172" height="172" rx="28" fill="none" stroke="#A9803F" stroke-width="2" opacity="0.6"/>
-  <path d="M136 20 L136 96 L152 84 L168 96 L168 20 Z" fill="#9E2B25"/>
-  <text x="96" y="150" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="700" font-size="46" fill="#6B1B17" text-anchor="middle">JS</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="192" height="192">
+  <rect width="512" height="512" rx="96" fill="#3A2A1E"/>
+  <rect x="34" y="34" width="444" height="444" rx="72" fill="none" stroke="#C9A24B" stroke-width="6" opacity="0.85"/>
+  <path d="M146 176 L146 104 L206 146 L256 82 L306 146 L366 104 L366 176 Z" fill="#C9A24B"/>
+  <rect x="146" y="182" width="220" height="20" rx="9" fill="#A800A8"/>
+  <circle cx="146" cy="92" r="14" fill="#EA00EA"/>
+  <circle cx="256" cy="70" r="15" fill="#EA00EA"/>
+  <circle cx="366" cy="92" r="14" fill="#EA00EA"/>
+  <text x="256" y="408" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="196" fill="#F6EFDD" text-anchor="middle">T</text>
+  <rect x="182" y="430" width="148" height="9" rx="4" fill="#EA00EA"/>
 </svg>

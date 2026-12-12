@@ -1,1 +1,38 @@
-{"background_color":"#ECE1C6","description":"The words of Jesus, one verse a day, feeding Hope and Humor — Dethroning the Crap. Inspiring quotes, hilarious notes and jokes.","display":"standalone","icons":[{"purpose":"any","sizes":"192x192","src":"icon-192.svg","type":"image/svg+xml"},{"purpose":"any","sizes":"512x512","src":"icon-512.svg","type":"image/svg+xml"},{"purpose":"maskable","sizes":"512x512","src":"icon-512.svg","type":"image/svg+xml"}],"name":"Jesus Said — Hope and Humor","orientation":"portrait","scope":"./","short_name":"Hope and Humor","start_url":"./index.html","theme_color":"#ECE1C6"}
+{
+  "name": "THRONED \u2014 Hope and Humor",
+  "short_name": "THRONED",
+  "description": "Hope and Humor \u2014 Dethroning the Crap. Inspiring quotes, hilarious notes and maybe a few jokes, fed daily by the Jesus Said verse engine.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ECE1C6",
+  "theme_color": "#A800A8",
+  "icons": [
+    {
+      "src": "/api/icon?size=192",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/api/icon?size=512",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/api/icon?maskable=1",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

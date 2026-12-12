@@ -318,3 +318,6 @@ body{background:linear-gradient(180deg,#e8dcc0,#d9c9a3 40%,#cbb98f)}
 .coupon-result{font-size:17px;line-height:1.55;min-height:28px}
 .coupon-result a{display:inline-block;margin-top:10px;background:var(--magenta-deep);color:#fff;text-decoration:none;font-weight:800;padding:13px 20px;border-radius:999px}
 .coupon-fine{font-size:12px;opacity:.85;margin-top:10px;line-height:1.5}
+
+.install-btn{margin-top:10px;background:linear-gradient(135deg,#a800a8,#7a007a)}
+.install-btn[hidden]{display:none}
