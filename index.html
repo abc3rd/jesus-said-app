@@ -11,12 +11,12 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Jesus Said — Hope and Humor Daily</title>
-<meta property="og:title" content="Jesus Said — Hope and Humor">
-<meta property="og:description" content="The words of Jesus, one verse a day. Hope and Humor — Dethroning the Crap: inspiring quotes, hilarious notes &amp; maybe a few jokes.">
+<title>THRONED — Hope and Humor — Dethroning the Crap</title>
+<meta property="og:title" content="THRONED — Hope and Humor — Dethroning the Crap">
+<meta property="og:description" content="Inspiring quotes, hilarious notes &amp; maybe a few jokes. Fed daily by the Jesus Said verse engine.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://jesus-said-app.omegaui.com/">
-<meta name="description" content="The words of Jesus, one verse a day, feeding Hope and Humor — Dethroning the Crap. Inspiring quotes, hilarious notes and jokes.">
+<meta property="og:url" content="https://throned.omegaui.com/">
+<meta name="description" content="Hope and Humor — Dethroning the Crap. Inspiring quotes, hilarious notes and jokes, fed daily by the Jesus Said verse engine.">
 <meta name="theme-color" content="#A800A8">
 <link rel="manifest" href="/manifest.json">
 <link rel="apple-touch-icon" sizes="180x180" href="/api/icon?size=180">
@@ -25,7 +25,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Jesus Said">
+<meta name="apple-mobile-web-app-title" content="THRONED">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -49,9 +49,11 @@
     <div class="christmas-banner-text" data-i18n="christmasBanner">Merry Christmas</div>
   </section>
   <header class="app-header">
-    <div class="eyebrow" data-i18n="eyebrow2">A Red-Letter Daily</div>
-    <h1>Jesus Said&hellip;</h1>
+    <div class="eyebrow" data-i18n="eyebrow">Daily Inspiration &amp; Humor</div>
+    <h1>THRONED</h1>
+    <div class="hope-subtitle" data-i18n="subtitle">Hope and Humor — Dethroning the Crap</div>
     <div class="rule"></div>
+    <button id="install-app-btn" class="gift-btn install-btn" hidden data-i18n="install">Install THRONED</button>
   <div class="ornament" aria-hidden="true"><svg viewBox="0 0 220 44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22h52M162 22h52" opacity=".55"/><path d="M110 6l5 10 11-7-3 13H97l-3-13 11 7z" fill="currentColor" stroke="none" opacity=".9"/><path d="M78 30c6-7 14-10 22-10M142 30c-6-7-14-10-22-10" opacity=".7"/><circle cx="110" cy="34" r="2.4" fill="currentColor" stroke="none"/></svg></div>
     <div class="lang-toggle" role="group" aria-label="Language / Idioma"><button id="lang-en" class="lang-btn" aria-pressed="true">English</button><button id="lang-es" class="lang-btn" aria-pressed="false">Español</button></div>
   </header>
@@ -73,16 +75,8 @@
     </form>
   </section>
 
-  <div class="gift-banner">
-    <div class="gift-title" data-i18n="giftTitle">A free gift — thank you for believing</div>
-    <div class="gift-copy" data-i18n="giftCopy">The foundation is the words of Jesus. One verse a day, free to share. No cost, no sign-up. Given freely — pass it on.</div>
-    <button id="share-app-btn" class="gift-btn" data-i18n="shareJesus">Share Jesus Said</button>
-    <button id="install-app-btn" class="gift-btn install-btn" hidden data-i18n="install">Install THRONED</button>
-    <div class="gift-note">iPhone: Share → Add to Home Screen &nbsp;·&nbsp; Android: ⋮ → Install app</div>
-  </div>
-
   <main>
-    <section id="today-view" class="view active">
+    <section class="view active">
       <div class="today-wrap">
         <section class="mood-panel" aria-label="Daily check-in">
           <div class="mood-title" data-i18n="moodTitle">How’s your day going?</div>
@@ -117,6 +111,7 @@
         <div class="today-extra">
           <button class="pill-btn" id="today-listen-btn" data-i18n="listen">▶ Listen</button>
           <button class="pill-btn" id="today-card-btn" data-i18n="shareCard">Share card</button>
+          <button class="pill-btn" id="share-app-btn" data-i18n="shareThroned">Share THRONED</button>
         </div>
 
         <div id="cross-ref" class="daily-panel">
@@ -125,8 +120,7 @@
           <div class="panel-title panel-title-spaced" data-i18n="reflection">A quiet reflection</div>
           <div id="reflection-text" class="panel-copy"></div>
           <div id="reflection-ritual" class="panel-copy panel-soft"></div>
-          <div class="panel-copy panel-links">Learn more: <a href="https://www.aa.org/daily-reflections" target="_blank" rel="noopener">Daily Reflections</a> · <a href="https://www.aa.org/the-twelve-steps" target="_blank" rel="noopener">The Twelve Steps</a> · <a href="https://www.aa.org/the-big-book" target="_blank" rel="noopener">The Big Book</a> · <a href="https://www.aa.org/find-aa" target="_blank" rel="noopener">Find a meeting</a></div>
-          <div class="panel-fine">Reflection ideas are paraphrased in our own words, inspired by recovery literature. Spiritual, not religious. Take what helps, leave the rest. This is daily inspiration, not a recovery program.</div>
+          <div class="panel-fine" data-i18n="fine1">Daily inspiration, not a recovery program. Spiritual, not religious. Take what helps, leave the rest.</div>
           <div class="panel-title panel-title-spaced" id="schedule-title" data-i18n="stepTitle">This month’s Step</div>
           <div id="schedule-copy" class="panel-copy"></div>
           <div id="group-conscience" class="panel-copy panel-soft"></div>
@@ -140,10 +134,10 @@
           <div class="panel-fine center" data-i18n="sameVerse">Same verse for everybody, every morning.</div>
         </div>
 
-        <section id="hope-humor" class="hope-panel" aria-label="THRONED — Hope and Humor">
+        <section id="hope-humor" class="hope-panel" aria-label="Hope and Humor">
           <div class="hope-eyebrow" data-i18n="fedDaily">Fed daily by the Jesus Said verse engine</div>
           <h2 data-i18n="thronedH2">🚽 THRONED</h2>
-          <div class="hope-tagline" data-i18n="subtitle">Hope and Humor — Dethroning the Crap</div>
+          <div class="hope-tagline">Hope and Humor — Dethroning the Crap</div>
           <div class="hope-tagline" data-i18n="hopeSub">Inspiring quotes, hilarious notes &amp; maybe a few jokes.</div>
           <div class="hope-paperless" data-i18n="paperless">The paperless bathroom book for your commode phone. Bathrooms are never paperless.</div>
           <div class="hope-label" data-i18n="noteLabel">Today’s hilarious note</div>
@@ -154,12 +148,11 @@
           <div class="hope-actions">
             <button class="pill-btn" id="hope-another-btn" data-i18n="anotherNote">Another note</button>
             <button class="pill-btn" id="hope-share-btn" data-i18n="shareHope">Share the hope</button>
-            <a class="pill-btn hope-open" href="hope-and-humor.html" data-i18n="openThroned">Open THRONED</a>
+            <a class="pill-btn hope-open" href="index.html" data-i18n="jesusSaidLink">Jesus Said</a>
           </div>
         </section>
 
-        
-<section class="coupon-game" aria-label="Pick a gift coupon game">
+        <section class="coupon-game" aria-label="Pick a gift coupon game">
 <div class="coupon-eyebrow" id="coupon-mode" data-i18n="couponMode">A little Christmas game</div>
 <h2 id="coupon-h2" data-i18n="couponH2">Pick one. Merry Christmas.</h2>
 <p id="coupon-copy" data-i18n="couponCopy">Pick a card: public gift is 75% off with START75.</p>
@@ -217,14 +210,15 @@
           <div id="manifesto-lines" class="manifesto-lines"></div>
         </section>
 
-        <div class="today-footer">One verse a day. Thank you for believing — spread the word to one person.</div>
+        <div class="today-footer" data-i18n="todayFooter">One verse a day, a little hope, a little humor — pass it on to one person.</div>
       </div>
     </section>
   </main>
 
-  <footer class="app-footer">Free forever · Subscribe free · <a href="https://omegaui.com/support">Help</a> · <a href="https://t.me/glytch_omega">Telegram</a><br>What Jesus said, in red letters (KJV) · Hope and Humor daily · An Omega UI gift · Given freely</footer>
+  <footer class="app-footer">Free forever · Subscribe free · <a href="https://omegaui.com/support">Help</a> · <a href="https://t.me/glytch_omega">Telegram</a><br>Hope and Humor daily · Fed by the Jesus Said verse engine · An Omega UI gift · Given freely</footer>
   <div class="toast" id="toast"></div>
 </div>
 <script src="app.js"></script>
+<script src="tunnel.js" defer></script>
 </body>
 </html>
