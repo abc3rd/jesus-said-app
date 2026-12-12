@@ -6,9 +6,12 @@ const $$ = (sel, el = document) => Array.from(el.querySelectorAll(sel));
 const BOOK_ORDER = ['Matthew', 'Mark', 'Luke', 'John', 'Acts', '1 Corinthians', '2 Corinthians', 'Revelation'];
 
 function dayOfYear(d) {
-  const start = new Date(d.getFullYear(), 0, 0);
-  const diff = d - start;
-  return Math.floor(diff / 86400000);
+  // Canonical Eastern date: same verse/fact on every phone, every morning.
+  const parts = new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(d);
+  const get=t=>+parts.find(p=>p.type===t).value;
+  const start = Date.UTC(get('year'),0,0);
+  const cur = Date.UTC(get('year'),get('month')-1,get('day'));
+  return Math.floor((cur-start)/86400000);
 }
 
 function todayVerse() {
@@ -17,7 +20,59 @@ function todayVerse() {
 }
 
 function fmtDate() {
-  return new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+  return new Date().toLocaleDateString('en-US', { timeZone:'America/New_York', weekday: 'long', month: 'long', day: 'numeric' });
+}
+
+// ---------- Something to Stink About (original wording, verified facts) ----------
+const STINK_FACTS=[
+ ['Honey found in ancient Egyptian tombs, thousands of years old, was still edible.','Nature packed a lunch with no expiration date.'],
+ ['An octopus has three hearts and blue blood.','And still only needs one good morning.'],
+ ['Botanically, bananas are berries — but strawberries are not.','Labels are not always the whole story.'],
+ ['Wombats produce cube-shaped droppings.','Even nature likes things neatly stacked.'],
+ ['Sea otters often hold hands while floating so they do not drift apart.','Hold on to your people.'],
+ ['The Eiffel Tower can grow about 6 inches taller in summer heat as the iron expands.','Warmth helps things stand taller.'],
+ ['A group of flamingos is called a flamboyance.','Some mornings deserve a little flamboyance.'],
+ ['Hot and cold water can sound different when poured, because temperature changes viscosity.','Listen closely; small differences matter.'],
+ ['Cows have best friends and get calmer around them.','Choose your herd wisely.'],
+ ['The unicorn is the national animal of Scotland.','Dream a little. It is official somewhere.'],
+ ['Mammoths were still alive when the Great Pyramid of Giza was being built.','History overlaps more than we think.'],
+ ['A day on Venus lasts longer than a year on Venus.','Some days feel like that. Keep going anyway.'],
+ ['Bananas are slightly radioactive because they contain potassium-40.','You are glowing. Just a tiny bit.'],
+ ['The inventor of the Pringles can is buried in one.','Commitment to the brand, to the end.'],
+ ['Octopuses can taste with their arms.','Reach out — you might learn something.'],
+ ['There are more possible chess games than atoms in the observable universe.','Your next move matters.'],
+ ['A bolt of lightning is about five times hotter than the surface of the sun.','Small spark, big energy.'],
+ ['Reindeer eyes change color with the seasons, from gold in summer to blue in winter.','A new season can mean new eyes.'],
+ ['The first oranges were not orange — Southeast Asian varieties were green.','Ripening does not always look how we expect.'],
+ ['A shrimp\u2019s heart is in its head.','Lead with both.'],
+ ['Sloths can hold their breath longer than dolphins can, by slowing their heart rate.','Slow down. You can last.'],
+ ['The wood frog can freeze solid in winter and thaw back to life in spring.','Frozen seasons are not the end.'],
+ ['Humans and giraffes have the same number of neck vertebrae: seven.','We have more in common than it looks.'],
+ ['A jiffy is an actual unit of time in physics — about a hundredth of a second in some definitions.','Back in a jiffy is a real promise.'],
+ ['Sea cucumbers breathe through their rear ends.','Everybody has their own way of getting through the day.'],
+ ['The moon is drifting away from Earth about 1.5 inches every year.','Give things a little space.'],
+ ['Koalas have fingerprints remarkably similar to human fingerprints.','You are one of a kind. Mostly.'],
+ ['A group of porcupines is called a prickle.','Approach gently.'],
+ ['The heart of a blue whale is so large a small child could swim through its arteries.','Big heart, big life.'],
+ ['Carrots were originally purple before Dutch growers bred orange varieties.','Original is beautiful too.'],
+ ['Your nose can remember tens of thousands of different scents.','Something to stink about, indeed.'],
+];
+const AFFIRMATIONS=[
+ 'Yes, we can — one honest step today.',
+ 'Today is enough. Start where you are.',
+ 'Gratitude first. Then the next right thing.',
+ 'You are not alone in this day.',
+ 'A fresh start can begin this morning.',
+ 'Be useful, be kind, keep it simple.',
+ 'Hope is a practice. Practice today.',
+];
+function renderStink(offset){
+  const day=dayOfYear(new Date());
+  const f=STINK_FACTS[(day+(offset||0))%STINK_FACTS.length];
+  const el=$('#stink-fact'); if(!el) return f;
+  el.textContent=f[0]; $('#stink-punch').textContent=f[1];
+  $('#affirmation').textContent='✨ '+AFFIRMATIONS[day%AFFIRMATIONS.length];
+  return f;
 }
 
 // ---------- Favorites (localStorage) ----------
@@ -145,6 +200,16 @@ function renderToday(override) {
   $('#today-listen-btn').onclick = () => speakVerse(v);
   $('#today-card-btn').onclick = () => shareCard(v);
   renderCrossRef(v);
+  let stinkOffset=0; renderStink(0);
+  $('#stink-another-btn').onclick=()=>{stinkOffset++;renderStink(stinkOffset);};
+  $('#stink-share-btn').onclick=()=>{const f=renderStink(stinkOffset);const text='Something to Stink About: '+f[0]+' '+f[1];if(navigator.share)navigator.share({text}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(text).then(()=>showToast('Fact copied'));};
+  $('#morning-btn').onclick=async()=>{
+    const text='“'+v.text+'” — '+v.ref;
+    if(!('Notification' in window)){showToast('Open Jesus Said each morning — same verse for everybody');return;}
+    const perm=await Notification.requestPermission();
+    if(perm==='granted'){new Notification('Jesus Said — good morning',{body:text});showToast('Morning verse on — same verse for everybody');}
+    else showToast('Notifications off — open the app each morning');
+  };
   $('#today-another-btn').onclick = () => renderToday(VERSES[Math.floor(Math.random()*VERSES.length)]);
 }
 
