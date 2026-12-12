@@ -1,7 +1,7 @@
 {
   "name": "Jesus Said",
   "short_name": "Jesus Said",
-  "description": "A red-letter collection of the words of Jesus, gathered by hand.",
+  "description": "The words Jesus spoke, gathered by Brad's mom and made into a book by Brad.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

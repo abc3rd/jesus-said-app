@@ -56,6 +56,24 @@ function showToast(msg) {
 
 // ---------- Share ----------
 
+const TOPICS=[['Love','love'],['Faith','faith'],['Peace','peace'],['Pray','pray'],['Forgive','forgive'],['Fear not','fear not'],['Light','light'],['Life','life'],['Kingdom','kingdom'],['Blessed','blessed']];
+let currentVerse=null, sheetVerse=null;
+function speakVerse(v){ if(!('speechSynthesis' in window)){showToast('Audio not supported here');return;} if(speechSynthesis.speaking){speechSynthesis.cancel();showToast('Stopped');return;} const u=new SpeechSynthesisUtterance(v.text+' '+v.ref); u.rate=0.92; speechSynthesis.speak(u); showToast('Reading aloud — tap again to stop'); }
+async function shareCard(v){
+  const c=document.createElement('canvas'); c.width=1080; c.height=1080; const x=c.getContext('2d');
+  x.fillStyle='#ECE1C6'; x.fillRect(0,0,1080,1080); x.strokeStyle='#A9803F'; x.lineWidth=4; x.strokeRect(48,48,984,984);
+  x.fillStyle='#6B1B17'; x.textAlign='center'; x.font='italic 700 64px Georgia'; x.fillText('Jesus Said…',540,150);
+  x.fillStyle='#9E2B25'; x.font='500 46px Georgia';
+  const words=('“'+v.text+'”').split(' '); let line='',y=300;
+  for(const w of words){ if(x.measureText(line+w).width>860){x.fillText(line.trim(),540,y); y+=64; line='';} line+=w+' '; if(y>820) break; }
+  if(y<=820) x.fillText(line.trim(),540,y);
+  x.fillStyle='#55483A'; x.font='600 34px Arial'; x.fillText(v.ref,540,920);
+  x.font='28px Arial'; x.fillText('jesus-said-app.omegaui.com — free',540,975);
+  c.toBlob(async b=>{ const f=new File([b],'jesus-said.png',{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){ try{await navigator.share({files:[f],text:'“'+v.text+'” — '+v.ref});}catch(e){} }
+    else { const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='jesus-said.png'; a.click(); showToast('Card saved — send it to one person'); }
+  });
+}
 function shareVerse(v) {
   const text = `"${v.text}" \u2014 ${v.ref}`;
   if (navigator.share) {
@@ -69,8 +87,8 @@ function shareVerse(v) {
 
 // ---------- Today view ----------
 
-function renderToday() {
-  const v = todayVerse();
+function renderToday(override) {
+  const v = override || todayVerse(); currentVerse=v;
   $('#today-date').textContent = fmtDate();
   $('#today-text').innerHTML = renderVerseText(v.text);
   $('#today-ref').textContent = v.ref;
@@ -83,6 +101,9 @@ function renderToday() {
     if ($('#favorites-view').classList.contains('active')) renderFavorites();
   };
   $('#today-share-btn').onclick = () => shareVerse(v);
+  $('#today-listen-btn').onclick = () => speakVerse(v);
+  $('#today-card-btn').onclick = () => shareCard(v);
+  $('#today-another-btn').onclick = () => renderToday(VERSES[Math.floor(Math.random()*VERSES.length)]);
 }
 
 function renderVerseText(text) {
@@ -219,7 +240,7 @@ function renderFavorites() {
 
 // ---------- Detail sheet ----------
 
-function openDetail(v) {
+function openDetail(v) { sheetVerse=v;
   $('#sheet-text').innerHTML = renderVerseText(v.text);
   $('#sheet-ref').textContent = v.ref;
   const favBtn = $('#sheet-fav-btn');
@@ -232,6 +253,8 @@ function openDetail(v) {
     if ($('#favorites-view').classList.contains('active')) renderFavorites();
   };
   $('#sheet-share-btn').onclick = () => shareVerse(v);
+  $('#sheet-listen-btn').onclick = () => speakVerse(v);
+  $('#sheet-card-btn').onclick = () => shareCard(v);
   $('#detail-overlay').classList.add('open');
 }
 
@@ -260,6 +283,7 @@ function init() {
   });
 
   $('#search-input').addEventListener('input', () => renderLibrary());
+  const topicsEl=$('#topics'); TOPICS.forEach(([label,q])=>{const b=document.createElement('button');b.className='topic-chip';b.textContent=label;b.onclick=()=>{$('#search-input').value=q;renderLibrary();};topicsEl.appendChild(b);});
 
   $('#detail-overlay').addEventListener('click', (e) => {
     if (e.target === $('#detail-overlay')) closeDetail();
