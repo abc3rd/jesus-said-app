@@ -185,9 +185,10 @@ function getDailyFeed(offset = 0, date = new Date()) {
   const verse = dailyVerse(day, schedule);
   const fact = STINK_FACTS[(day + safeOffset) % STINK_FACTS.length];
   return {
-    brand: 'Hope and Humor',
-    title: 'Hope and Humor — Dethroning the Crap',
-    tagline: 'Inspiring quotes, hilarious notes & maybe a few jokes.',
+    brand: 'THRONED',
+    title: 'THRONED',
+    tagline: 'Hope and Humor — Dethroning the Crap',
+    subtitle: 'Inspiring quotes, hilarious notes & maybe a few jokes.',
     foundation: 'The words of Jesus, one verse a day.',
     date: `${p.year}-${String(p.month).padStart(2, '0')}-${String(p.day).padStart(2, '0')}`,
     weekday: p.weekday,
@@ -228,8 +229,9 @@ function getDailyFeed(offset = 0, date = new Date()) {
     },
     affirmation: AFFIRMATIONS[day % AFFIRMATIONS.length],
     hopeAndHumor: {
-      title: 'Hope and Humor — Dethroning the Crap',
-      tagline: 'Inspiring quotes, hilarious notes & maybe a few jokes.',
+      title: 'THRONED',
+      tagline: 'Hope and Humor — Dethroning the Crap',
+      subtitle: 'Inspiring quotes, hilarious notes & maybe a few jokes.',
       paperlessBathroomBook: 'The paperless bathroom book for your commode phone. Bathrooms are never paperless.',
       note: { fact: fact[0], punchline: fact[1] },
       joke: JOKES[(day + safeOffset) % JOKES.length],

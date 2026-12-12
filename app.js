@@ -31,7 +31,7 @@ async function shareDaily() {
   const text = shareText();
   const url = location.href;
   try {
-    if (navigator.share) await navigator.share({ title: 'Hope and Humor', text, url });
+    if (navigator.share) await navigator.share({ title: 'THRONED — Hope and Humor', text, url });
     else {
       await navigator.clipboard.writeText(`${text}\n${url}`);
       showToast('Copied — send it to one person');
@@ -69,7 +69,7 @@ async function shareCard() {
   }
   if (y <= 760) x.fillText(line.trim(), 540, y);
   x.fillStyle = '#55483A'; x.font = '600 34px Arial'; x.fillText(v.ref, 540, 850);
-  x.font = '700 32px Arial'; x.fillText('Hope and Humor — Dethroning the Crap', 540, 925);
+  x.font = '700 32px Arial'; x.fillText('THRONED — Hope and Humor', 540, 925);
   x.font = '28px Arial'; x.fillText('Inspiring quotes, hilarious notes & jokes', 540, 975);
   c.toBlob(async (b) => {
     const f = new File([b], 'hope-and-humor.png', { type: 'image/png' });
@@ -202,10 +202,10 @@ document.addEventListener('DOMContentLoaded', () => {
   on('#morning-btn', async () => {
     if (!daily) return;
     const text = `“${daily.verse.text}” — ${daily.verse.ref}`;
-    if (!('Notification' in window)) { showToast('Open Hope and Humor each morning — same verse for everybody'); return; }
+    if (!('Notification' in window)) { showToast('Open THRONED each morning — same verse for everybody'); return; }
     const perm = await Notification.requestPermission();
     if (perm === 'granted') {
-      new Notification('Hope and Humor — good morning', { body: text });
+      new Notification('THRONED — good morning', { body: text });
       showToast('Morning verse on — same verse for everybody');
     } else showToast('Notifications off — open the app each morning');
   });
