@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap');
 
 :root {
   --parchment: #ECE1C6;
@@ -341,8 +341,8 @@ body{background:linear-gradient(180deg,#e8dcc0,#d9c9a3 40%,#cbb98f)}
 .greek-source{font-family:var(--ui);font-size:11px;color:var(--ink-soft);margin-top:10px}
 
 /* Merry Christmas wreath banner */
-.christmas-banner{position:relative;background:linear-gradient(180deg,#3a2a1c,#54391f);overflow:hidden;text-align:center;padding:6px 12px 10px}
-.christmas-wreath{display:block;width:100%;height:76px}
-.christmas-banner-text{font-family:var(--display);font-size:30px;font-weight:700;letter-spacing:.04em;color:#fdf6e0;text-shadow:0 2px 10px rgba(0,0,0,.45);margin-top:-30px;position:relative}
-.christmas-banner-text::before,.christmas-banner-text::after{content:"✦";color:#ea00ea;font-size:15px;vertical-align:middle;margin:0 10px}
-@media (max-width:420px){.christmas-wreath{height:64px}.christmas-banner-text{font-size:25px;margin-top:-26px}}
+.christmas-banner{position:relative;background:linear-gradient(180deg,#3a2a1c,#54391f);overflow:hidden;text-align:center;padding:4px 8px 14px}
+.christmas-wreath{display:block;width:100%;height:84px}
+.christmas-banner-text{font-family:'Great Vibes','Snell Roundhand','Brush Script MT',cursive;font-size:clamp(52px,14.5vw,96px);font-weight:400;line-height:1.05;letter-spacing:.01em;white-space:nowrap;color:#fdf6e0;text-shadow:0 2px 14px rgba(0,0,0,.5),0 0 26px rgba(234,0,234,.28);margin-top:-44px;position:relative}
+.christmas-banner-text::before,.christmas-banner-text::after{content:"✦";color:#ea00ea;font-size:.32em;vertical-align:middle;margin:0 .18em}
+@media (max-width:420px){.christmas-wreath{height:72px}.christmas-banner-text{font-size:clamp(46px,15vw,64px);margin-top:-38px}}
