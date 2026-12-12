@@ -106,6 +106,15 @@ const REFLECTIONS=[
  [/follow|disciple|cross/i,['Matthew 16:24','Luke 9:23','John 12:26'],'Change is a daily walk, not a single decision. Small faithful steps, repeated, become a new way of living.','Pick one small practice for today and keep it simple.'],
 ];
 const DEFAULT_REFLECTION=[['Psalm 118:24','Lamentations 3:22','Philippians 4:8'],'Gratitude for this one day is enough to begin. We do not have to solve the whole future before breakfast.','Name three good things from the last 24 hours, and do one useful thing for another person.'];
+
+// Daily calendar: topic rotates each day (Daily Reflections pattern), verse drawn from that topic so verse + reflection fit.
+function dailyTopicVerse(){
+  const day=dayOfYear(new Date());
+  const entry=REFLECTIONS[day % REFLECTIONS.length];
+  const pool=VERSES.filter(v=>entry[0].test(v.text));
+  if(!pool.length) return todayVerse();
+  return pool[Math.floor(day/REFLECTIONS.length) % pool.length];
+}
 function renderCrossRef(v){
   const hit=REFLECTIONS.find(r=>r[0].test(v.text))||null;
   const refs=hit?hit[1]:DEFAULT_REFLECTION[0];
@@ -120,7 +129,7 @@ function renderCrossRef(v){
 // ---------- Today view ----------
 
 function renderToday(override) {
-  const v = override || todayVerse(); currentVerse=v;
+  const v = override || dailyTopicVerse(); currentVerse=v;
   $('#today-date').textContent = fmtDate();
   $('#today-text').innerHTML = renderVerseText(v.text);
   $('#today-ref').textContent = v.ref;
