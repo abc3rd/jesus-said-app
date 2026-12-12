@@ -106,34 +106,40 @@
 <section class="coupon-game" aria-label="Pick a gift coupon game">
 <div class="coupon-eyebrow" id="coupon-mode">A little Christmas game</div>
 <h2>Pick one. Merry Christmas.</h2>
-<p id="coupon-copy">One card hides a bigger gift. Pick a card and see.</p>
+<p id="coupon-copy">Pick a card: public gift is 75% off with START75.</p>
 <div class="coupon-cards">
 <button class="coupon-card" data-card="0">🎁 Gift One<small>Tap to reveal</small></button>
 <button class="coupon-card" data-card="1">🎁 Gift Two<small>Tap to reveal</small></button>
 </div>
 <div class="coupon-result" id="coupon-result" aria-live="polite"></div>
-<div class="coupon-fine" id="coupon-fine"></div>
+<div class="coupon-fine" id="coupon-fine">75% off start: $7.50 today, then $50/mo. Thru Dec 31.</div>
 </section>
 <script>
 (function(){
- var q=new URLSearchParams(location.search);
- var family=q.get('gift')==='family';
  var start75='https://warriorplus.com/o2/buy/zqwn9s/np940d/g82906?cp=START75';
- var familyLink='#FAMILY100-PLACEHOLDER-not-verified-yet';
- document.getElementById('coupon-mode').textContent=family?'Family gift link':'Public gift game';
- document.getElementById('coupon-copy').textContent=family?'Family: one card is 100% off, the other 75% off. Pick one.':'Pick a card: public gift is 75% off with START75.';
- document.getElementById('coupon-fine').textContent=family?'PREVIEW: 100% link placeholder until FAMILY100 verified. Do not share public.':'75% off start: $7.50 today, then $50/mo. Thru Dec 31.';
- var win=Math.random()<0.5?0:1, done=false;
+ var gated=null, done=false;
+ var token=new URLSearchParams(location.search).get('gift')||'';
+ if(token.length>=20){
+   fetch('/api/gift?gift='+encodeURIComponent(token),{headers:{'Accept':'application/json'}})
+   .then(function(r){return r.ok?r.json():null;})
+   .then(function(d){
+     if(!d||!d.link)return;
+     gated=d;
+     document.getElementById('coupon-mode').textContent=d.mode;
+     document.getElementById('coupon-copy').textContent=d.copy;
+     document.getElementById('coupon-fine').textContent=d.fine;
+   }).catch(function(){});
+ }
  document.querySelectorAll('.coupon-card').forEach(function(b){
   b.addEventListener('click',function(){
    if(done)return; done=true; b.classList.add('picked');
    var r=document.getElementById('coupon-result');
-   if(family && +b.dataset.card===win){
-     b.innerHTML='100% OFF<small>Family gift</small>';
-     r.innerHTML='You got the 100% family gift. Merry Christmas, we love you.<br><a href="'+familyLink+'">Claim free gift (preview placeholder)</a>';
+   if(gated && +b.dataset.card===gated.win){
+     b.innerHTML=gated.winLabel;
+     r.innerHTML=gated.winText+'<br><a href="'+gated.link+'">'+gated.claimText+'</a>';
    }else{
      b.innerHTML='75% OFF<small>START75</small>';
-     r.innerHTML='You got 75% off. Merry Christmas.<br><a href="'+start75+'">Claim 75% off — $7.50 start</a>';
+     r.innerHTML='You got 75% off. Merry Christmas.<br><a href="'+start75+'">Claim 75% off — $7.50 today, then $50/mo</a>';
    }
   });
  });
