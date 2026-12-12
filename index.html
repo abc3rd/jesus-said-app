@@ -102,7 +102,44 @@
           </div>
         </section>
 
-        <section class="note-panel" aria-label="Personal daily note">
+        
+<section class="coupon-game" aria-label="Pick a gift coupon game">
+<div class="coupon-eyebrow" id="coupon-mode">A little Christmas game</div>
+<h2>Pick one. Merry Christmas.</h2>
+<p id="coupon-copy">One card hides a bigger gift. Pick a card and see.</p>
+<div class="coupon-cards">
+<button class="coupon-card" data-card="0">🎁 Gift One<small>Tap to reveal</small></button>
+<button class="coupon-card" data-card="1">🎁 Gift Two<small>Tap to reveal</small></button>
+</div>
+<div class="coupon-result" id="coupon-result" aria-live="polite"></div>
+<div class="coupon-fine" id="coupon-fine"></div>
+</section>
+<script>
+(function(){
+ var q=new URLSearchParams(location.search);
+ var family=q.get('gift')==='family';
+ var start75='https://warriorplus.com/o2/buy/zqwn9s/np940d/g82906?cp=START75';
+ var familyLink='#FAMILY100-PLACEHOLDER-not-verified-yet';
+ document.getElementById('coupon-mode').textContent=family?'Family gift link':'Public gift game';
+ document.getElementById('coupon-copy').textContent=family?'Family: one card is 100% off, the other 75% off. Pick one.':'Pick a card: public gift is 75% off with START75.';
+ document.getElementById('coupon-fine').textContent=family?'PREVIEW: 100% link placeholder until FAMILY100 verified. Do not share public.':'75% off start: $7.50 today, then $50/mo. Thru Dec 31.';
+ var win=Math.random()<0.5?0:1, done=false;
+ document.querySelectorAll('.coupon-card').forEach(function(b){
+  b.addEventListener('click',function(){
+   if(done)return; done=true; b.classList.add('picked');
+   var r=document.getElementById('coupon-result');
+   if(family && +b.dataset.card===win){
+     b.innerHTML='100% OFF<small>Family gift</small>';
+     r.innerHTML='You got the 100% family gift. Merry Christmas, we love you.<br><a href="'+familyLink+'">Claim free gift (preview placeholder)</a>';
+   }else{
+     b.innerHTML='75% OFF<small>START75</small>';
+     r.innerHTML='You got 75% off. Merry Christmas.<br><a href="'+start75+'">Claim 75% off — $7.50 start</a>';
+   }
+  });
+ });
+})();
+</script>
+<section class="note-panel" aria-label="Personal daily note">
           <div class="panel-title">Your note for this day</div>
           <div class="panel-copy">Write one honest line for today. It stays on this phone and comes back on this same date next year.</div>
           <div id="saved-note" class="saved-note"></div>
