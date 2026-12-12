@@ -1,7 +1,7 @@
 // THRONED service worker: offline shell, network-first daily verse.
 // The daily payload is only served from cache when its Eastern date is
 // still today, so a new morning never shows yesterday's verse as today's.
-const CACHE = 'throned-pwa-v7';
+const CACHE = 'throned-pwa-v8';
 const SHELL = [
   '/',
   '/index.html',
@@ -12,7 +12,10 @@ const SHELL = [
   '/icon-192.svg',
   '/icon-512.svg',
   '/api/icon?size=192',
-  '/api/icon?size=512'
+  '/assets/brand/icon-192.png',
+  '/assets/brand/icon-512.png',
+  '/assets/brand/logo-cream.png',
+  '/assets/brand/feathered.jpg'
 ];
 
 function easternToday() {

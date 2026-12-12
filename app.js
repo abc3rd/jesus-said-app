@@ -202,10 +202,13 @@ async function shareCard() {
   x.fillStyle = '#ECE1C6'; x.fillRect(0, 0, 1080, 1080);
   x.strokeStyle = '#A9803F'; x.lineWidth = 4; x.strokeRect(48, 48, 984, 984);
   x.fillStyle = '#6B1B17'; x.textAlign = 'center';
-  x.font = 'italic 700 64px Georgia'; x.fillText('Jesus Said…', 540, 150);
+  try { const img = new Image(); img.src = '/assets/brand/icon-512.png'; await img.decode();
+    x.save(); x.beginPath(); x.roundRect(440, 56, 200, 200, 44); x.clip(); x.drawImage(img, 440, 56, 200, 200); x.restore();
+  } catch (e) { /* emblem optional on share card */ }
+  x.font = 'italic 700 56px Georgia'; x.fillText('Jesus Said…', 540, 322);
   x.fillStyle = '#9E2B25'; x.font = '500 46px Georgia';
   const words = (`“${verseText()}”`).split(' ');
-  let line = ''; let y = 300;
+  let line = ''; let y = 430;
   for (const w of words) {
     if (x.measureText(line + w).width > 860) { x.fillText(line.trim(), 540, y); y += 64; line = ''; }
     line += `${w} `;

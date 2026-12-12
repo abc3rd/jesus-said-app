@@ -1,1 +1,96 @@
-{"cleanUrls": true, "headers": [{"source": "/api/daily", "headers": [{"key": "Cache-Control", "value": "public, s-maxage=3600, stale-while-revalidate=86400"}]}, {"source": "/sw.js", "headers": [{"key": "Cache-Control", "value": "public, max-age=0, must-revalidate"}, {"key": "Service-Worker-Allowed", "value": "/"}]}, {"source": "/manifest.json", "headers": [{"key": "Cache-Control", "value": "public, max-age=3600"}]}], "rewrites": [{"destination": "/hope-and-humor.html", "has": [{"type": "host", "value": "throned.omegaui.com"}], "source": "/"}]}
+{
+  "cleanUrls": true,
+  "headers": [
+    {
+      "source": "/api/daily",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, s-maxage=3600, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        },
+        {
+          "key": "Service-Worker-Allowed",
+          "value": "/"
+        }
+      ]
+    },
+    {
+      "source": "/manifest.json",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/assets/brand/og.jpg",
+      "destination": "/api/brand?kind=og"
+    },
+    {
+      "source": "/assets/brand/og-christmas.jpg",
+      "destination": "/api/brand?kind=og-christmas"
+    },
+    {
+      "source": "/assets/brand/square.jpg",
+      "destination": "/api/brand?kind=square"
+    },
+    {
+      "source": "/assets/brand/feathered.jpg",
+      "destination": "/api/brand?kind=feathered"
+    },
+    {
+      "source": "/assets/brand/logo-cream.png",
+      "destination": "/api/brand?kind=logo-cream"
+    },
+    {
+      "source": "/assets/brand/logo.png",
+      "destination": "/api/brand?kind=logo"
+    },
+    {
+      "source": "/assets/brand/icon-1024.png",
+      "destination": "/api/brand?kind=icon-1024"
+    },
+    {
+      "source": "/assets/brand/icon-512.png",
+      "destination": "/api/brand?kind=icon-512"
+    },
+    {
+      "source": "/assets/brand/icon-192.png",
+      "destination": "/api/brand?kind=icon-192"
+    },
+    {
+      "source": "/assets/brand/icon-180.png",
+      "destination": "/api/brand?kind=icon-180"
+    },
+    {
+      "source": "/assets/brand/icon-maskable.png",
+      "destination": "/api/brand?kind=icon-maskable"
+    },
+    {
+      "source": "/assets/brand/favicon.png",
+      "destination": "/api/brand?kind=favicon"
+    },
+    {
+      "destination": "/hope-and-humor.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "throned.omegaui.com"
+        }
+      ],
+      "source": "/"
+    }
+  ]
+}
