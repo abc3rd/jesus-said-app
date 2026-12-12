@@ -1,7 +1,7 @@
 {
   "name": "Jesus Said",
   "short_name": "Jesus Said",
-  "description": "The words Jesus spoke, gathered by Brad's mom and made into a book by Brad.",
+  "description": "The words Jesus spoke. One verse a day, free to share.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
