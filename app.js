@@ -24,7 +24,7 @@ let LANG = 'en';
 try { LANG = localStorage.getItem('throned-lang') === 'es' ? 'es' : 'en'; } catch (e) { /* private mode */ }
 const STRINGS = {
   en: {
-    eyebrow: 'Daily Inspiration & Humor', eyebrow2: 'A Red-Letter Daily',
+    christmasBanner: 'Merry Christmas', eyebrow: 'Daily Inspiration & Humor', eyebrow2: 'A Red-Letter Daily',
     subtitle: 'Hope and Humor — Dethroning the Crap', install: 'Install THRONED',
     moodTitle: 'How’s your day going?',
     moodCopy: 'A quick check-in, just for you. Suggestions only — take what helps, leave the rest.',
@@ -59,7 +59,7 @@ const STRINGS = {
     notePlaceholder: 'Today I am grateful for… / Today I need… / Today I learned…',
   },
   es: {
-    eyebrow: 'Inspiración y humor diarios', eyebrow2: 'Un diario de letras rojas',
+    christmasBanner: 'Feliz Navidad', eyebrow: 'Inspiración y humor diarios', eyebrow2: 'Un diario de letras rojas',
     subtitle: 'Esperanza y Humor — Destronando la porquería', install: 'Instalar THRONED',
     moodTitle: '¿Cómo va tu día?',
     moodCopy: 'Un chequeo rápido, solo para ti. Solo sugerencias: toma lo que ayuda y deja el resto.',
