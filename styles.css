@@ -321,3 +321,21 @@ body{background:linear-gradient(180deg,#e8dcc0,#d9c9a3 40%,#cbb98f)}
 
 .install-btn{margin-top:10px;background:linear-gradient(135deg,#a800a8,#7a007a)}
 .install-btn[hidden]{display:none}
+
+/* Bilingual toggle, ornament, Greek authenticity */
+.ornament{color:#ea00ea;max-width:300px;margin:14px auto 4px;opacity:.95}
+.ornament svg{width:100%;height:auto;display:block}
+.lang-toggle{display:flex;gap:0;justify-content:center;margin:12px auto 2px}
+.lang-btn{font-family:var(--ui);font-size:14px;font-weight:700;padding:9px 22px;border:2px solid #ea00ea;background:transparent;color:#f6efdd;cursor:pointer}
+.lang-btn:first-child{border-radius:999px 0 0 999px}
+.lang-btn:last-child{border-radius:0 999px 999px 0}
+.lang-btn.active{background:#a800a8;color:#fff}
+.verse-source{text-align:center;font-family:var(--ui);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin-top:8px}
+.greek-box{max-width:520px;margin:16px auto 0;border:1px solid rgba(168,0,168,.35);border-radius:16px;padding:10px 16px;background:rgba(255,251,240,.65);text-align:center}
+.greek-box summary{cursor:pointer;font-family:var(--ui);font-weight:700;font-size:14px;color:#a800a8;list-style:none}
+.greek-box summary::-webkit-details-marker{display:none}
+.greek-box summary::after{content:" ▾"}
+.greek-box[open ] summary::after{content:" ▴"}
+.greek-text{font-family:Georgia,serif;font-size:19px;line-height:1.6;color:#4a3423;margin:12px 0 6px}
+.greek-translit{font-family:var(--ui);font-size:14px;font-style:italic;color:var(--ink-soft);margin:0 0 12px}
+.greek-source{font-family:var(--ui);font-size:11px;color:var(--ink-soft);margin-top:10px}

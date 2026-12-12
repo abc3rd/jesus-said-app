@@ -18,13 +18,136 @@ function escapeHtml(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
+
+// ---- Bilingual EN/ES: whole page switches, choice persists on this phone.
+let LANG = 'en';
+try { LANG = localStorage.getItem('throned-lang') === 'es' ? 'es' : 'en'; } catch (e) { /* private mode */ }
+const STRINGS = {
+  en: {
+    eyebrow: 'Daily Inspiration & Humor', eyebrow2: 'A Red-Letter Daily',
+    subtitle: 'Hope and Humor — Dethroning the Crap', install: 'Install THRONED',
+    moodTitle: 'How’s your day going?',
+    moodCopy: 'A quick check-in, just for you. Suggestions only — take what helps, leave the rest.',
+    moodGood: '👍 Good', moodNeutral: '😐 Neutral', moodRough: '👎 Rough',
+    listen: '▶ Listen', shareCard: 'Share card', shareThroned: 'Share THRONED',
+    crossRef: 'Cross-reference', reflection: 'A quiet reflection',
+    fine1: 'Daily inspiration, not a recovery program. Spiritual, not religious. Take what helps, leave the rest.',
+    stepTitle: 'This month’s Step', readingTitle: '12-month Bible reading plan',
+    meditationTitle: 'Morning meditation on the throne', morningBtn: '☀ Morning verse',
+    sameVerse: 'Same verse for everybody, every morning.',
+    fedDaily: 'Fed daily by the Jesus Said verse engine', thronedH2: '🚽 THRONED',
+    hopeSub: 'Inspiring quotes, hilarious notes & maybe a few jokes.',
+    paperless: 'The paperless bathroom book for your commode phone. Bathrooms are never paperless.',
+    noteLabel: 'Today’s hilarious note', jokeLabel: 'And maybe a joke',
+    anotherNote: 'Another note', shareHope: 'Share the hope', jesusSaidLink: 'Jesus Said',
+    couponMode: 'A little Christmas game', couponH2: 'Pick one. Merry Christmas.',
+    couponCopy: 'Pick a card: public gift is 75% off with START75.',
+    couponFine: '75% off start: $7.50 today, then $50/mo. Thru Dec 31.',
+    noteTitle: 'Your note for this day',
+    noteCopy: 'Write one honest line for today. It stays on this phone and comes back on this same date next year.',
+    saveNote: 'Save today’s note', noteFine: 'Private on this phone only. Nothing is sent anywhere.',
+    manifestoEyebrow: 'A little manifesto',
+    todayFooter: 'One verse a day, a little hope, a little humor — pass it on to one person.',
+    giftTitle: 'A free gift — thank you for believing',
+    giftCopy: 'The foundation is the words of Jesus. One verse a day, free to share. No cost, no sign-up. Given freely — pass it on.',
+    shareJesus: 'Share Jesus Said', openThroned: 'Open THRONED',
+    greekSummary: 'Original Greek', greekListen: '▶ Listen in Greek',
+    greekSource: 'Greek Textus Receptus (public domain) · transliteration is a pronunciation guide',
+    verseSource: 'King James Version · red-letter words of Jesus',
+    loading: 'Loading today’s verse…',
+    footer: 'Free forever · No sign-up · Help · Telegram — Hope and Humor daily · An Omega UI gift · Given freely',
+    notePlaceholder: 'Today I am grateful for… / Today I need… / Today I learned…',
+  },
+  es: {
+    eyebrow: 'Inspiración y humor diarios', eyebrow2: 'Un diario de letras rojas',
+    subtitle: 'Esperanza y Humor — Destronando la porquería', install: 'Instalar THRONED',
+    moodTitle: '¿Cómo va tu día?',
+    moodCopy: 'Un chequeo rápido, solo para ti. Solo sugerencias: toma lo que ayuda y deja el resto.',
+    moodGood: '👍 Bien', moodNeutral: '😐 Neutral', moodRough: '👎 Difícil',
+    listen: '▶ Escuchar', shareCard: 'Compartir tarjeta', shareThroned: 'Compartir THRONED',
+    crossRef: 'Referencia cruzada', reflection: 'Una reflexión tranquila',
+    fine1: 'Inspiración diaria, no un programa de recuperación. Espiritual, no religioso. Toma lo que ayuda y deja el resto.',
+    stepTitle: 'El Paso de este mes', readingTitle: 'Plan de lectura bíblica de 12 meses',
+    meditationTitle: 'Meditación de la mañana en el trono', morningBtn: '☀ Versículo de la mañana',
+    sameVerse: 'El mismo versículo para todos, cada mañana.',
+    fedDaily: 'Alimentado a diario por el motor de versículos Jesus Said', thronedH2: '🚽 THRONED',
+    hopeSub: 'Citas inspiradoras, notas graciosas y quizá algunos chistes.',
+    paperless: 'El libro de baño sin papel para tu teléfono. Los baños nunca son sin papel.',
+    noteLabel: 'La nota graciosa de hoy', jokeLabel: 'Y quizá un chiste',
+    anotherNote: 'Otra nota', shareHope: 'Compartir la esperanza', jesusSaidLink: 'Jesus Said',
+    couponMode: 'Un jueguito de Navidad', couponH2: 'Elige uno. Feliz Navidad.',
+    couponCopy: 'Elige una tarjeta: el regalo público es 75% de descuento con START75.',
+    couponFine: '75% de descuento al empezar: $7.50 hoy, luego $50/mes. Hasta el 31 de dic.',
+    noteTitle: 'Tu nota para este día',
+    noteCopy: 'Escribe una línea honesta para hoy. Se queda en este teléfono y vuelve en esta misma fecha el próximo año.',
+    saveNote: 'Guardar la nota de hoy', noteFine: 'Privado solo en este teléfono. Nada se envía a ningún lugar.',
+    manifestoEyebrow: 'Un pequeño manifiesto',
+    todayFooter: 'Un versículo al día, un poco de esperanza, un poco de humor: pásalo a una persona.',
+    giftTitle: 'Un regalo gratis: gracias por creer',
+    giftCopy: 'El fundamento son las palabras de Jesús. Un versículo al día, gratis para compartir. Sin costo, sin registro. Dado libremente: pásalo.',
+    shareJesus: 'Compartir Jesus Said', openThroned: 'Abrir THRONED',
+    greekSummary: 'Griego original', greekListen: '▶ Escuchar en griego',
+    greekSource: 'Textus Receptus griego (dominio público) · la transliteración es una guía de pronunciación',
+    verseSource: 'Reina-Valera 1909 · palabras de Jesús en letras rojas',
+    loading: 'Cargando el versículo de hoy…',
+    footer: 'Gratis para siempre · Sin registro · Ayuda · Telegram — Esperanza y Humor diario · Un regalo de Omega UI · Dado libremente',
+    notePlaceholder: 'Hoy estoy agradecido por… / Hoy necesito… / Hoy aprendí…',
+  },
+};
+const BOOK_ES = { Matthew: 'Mateo', Mark: 'Marcos', Luke: 'Lucas', John: 'Juan', Acts: 'Hechos', '1 Corinthians': '1 Corintios', '2 Corinthians': '2 Corintios', Revelation: 'Apocalipsis' };
+function verseText() { return LANG === 'es' && daily.verse.es ? daily.verse.es : daily.verse.text; }
+function verseRef() {
+  if (LANG !== 'es') return daily.verse.ref;
+  return `${BOOK_ES[daily.verse.book] || daily.verse.book} ${daily.verse.chapter}:${daily.verse.verse}`;
+}
+function applyLang() {
+  document.documentElement.lang = LANG;
+  const dict = STRINGS[LANG];
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    const k = el.getAttribute('data-i18n');
+    if (dict[k]) el.textContent = dict[k];
+  });
+  const gs = $('#greek-summary'); if (gs) gs.textContent = dict.greekSummary;
+  const gl = $('#greek-listen-btn'); if (gl) gl.textContent = dict.greekListen;
+  const gsrc = $('#greek-source'); if (gsrc) gsrc.textContent = dict.greekSource;
+  const vs = $('#verse-source'); if (vs) vs.textContent = dict.verseSource;
+  const note = $('#personal-note'); if (note) note.placeholder = dict.notePlaceholder;
+  const en = $('#lang-en'); const es = $('#lang-es');
+  if (en) { en.classList.toggle('active', LANG === 'en'); en.setAttribute('aria-pressed', String(LANG === 'en')); }
+  if (es) { es.classList.toggle('active', LANG === 'es'); es.setAttribute('aria-pressed', String(LANG === 'es')); }
+  if (daily) renderDaily(daily);
+}
+function setLang(l) {
+  LANG = l;
+  try { localStorage.setItem('throned-lang', l); } catch (e) { /* private mode */ }
+  applyLang();
+}
+function pickVoice(langPrefix) {
+  try {
+    const voices = speechSynthesis.getVoices() || [];
+    return voices.find((v) => v.lang && v.lang.toLowerCase().startsWith(langPrefix)) || null;
+  } catch (e) { return null; }
+}
+function speakText(text, lang) {
+  if (!('speechSynthesis' in window)) { showToast(LANG === 'es' ? 'Audio no compatible aquí' : 'Audio not supported here'); return; }
+  if (speechSynthesis.speaking) { speechSynthesis.cancel(); showToast(LANG === 'es' ? 'Detenido' : 'Stopped'); return; }
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = lang;
+  const v = pickVoice(lang.slice(0, 2));
+  if (v) u.voice = v;
+  u.rate = 0.92;
+  speechSynthesis.speak(u);
+  showToast(LANG === 'es' ? 'Leyendo en voz alta: toca de nuevo para detener' : 'Reading aloud — tap again to stop');
+}
+
 function renderVerseText(text) {
   return `<span class="dropcap">${escapeHtml(text.charAt(0))}</span>${escapeHtml(text.slice(1))}`;
 }
 
 function shareText() {
   if (!daily) return '';
-  return `“${daily.verse.text}” — ${daily.verse.ref}\n\nHope and Humor — Dethroning the Crap\n${daily.hopeAndHumor.note.fact} ${daily.hopeAndHumor.note.punchline}`;
+  const note = LANG === 'es' && daily.es ? daily.es.hopeAndHumor.note : daily.hopeAndHumor.note;
+  return `“${verseText()}” — ${verseRef()}\n\n${STRINGS[LANG].subtitle}\n${note.fact} ${note.punchline}`;
 }
 
 async function shareDaily() {
@@ -41,12 +164,11 @@ async function shareDaily() {
 
 function speakVerse() {
   if (!daily) return;
-  if (!('speechSynthesis' in window)) { showToast('Audio not supported here'); return; }
-  if (speechSynthesis.speaking) { speechSynthesis.cancel(); showToast('Stopped'); return; }
-  const u = new SpeechSynthesisUtterance(`${daily.verse.text} ${daily.verse.ref}`);
-  u.rate = 0.92;
-  speechSynthesis.speak(u);
-  showToast('Reading aloud — tap again to stop');
+  speakText(`${verseText()} ${verseRef()}`, LANG === 'es' ? 'es-MX' : 'en-US');
+}
+function speakGreek() {
+  if (!daily || !daily.verse.gr) return;
+  speakText(daily.verse.gr, 'el-GR');
 }
 
 async function shareCard() {
@@ -60,7 +182,7 @@ async function shareCard() {
   x.fillStyle = '#6B1B17'; x.textAlign = 'center';
   x.font = 'italic 700 64px Georgia'; x.fillText('Jesus Said…', 540, 150);
   x.fillStyle = '#9E2B25'; x.font = '500 46px Georgia';
-  const words = (`“${v.text}”`).split(' ');
+  const words = (`“${verseText()}”`).split(' ');
   let line = ''; let y = 300;
   for (const w of words) {
     if (x.measureText(line + w).width > 860) { x.fillText(line.trim(), 540, y); y += 64; line = ''; }
@@ -68,7 +190,7 @@ async function shareCard() {
     if (y > 760) break;
   }
   if (y <= 760) x.fillText(line.trim(), 540, y);
-  x.fillStyle = '#55483A'; x.font = '600 34px Arial'; x.fillText(v.ref, 540, 850);
+  x.fillStyle = '#55483A'; x.font = '600 34px Arial'; x.fillText(verseRef(), 540, 850);
   x.font = '700 32px Arial'; x.fillText('THRONED — Hope and Humor', 540, 925);
   x.font = '28px Arial'; x.fillText('Inspiring quotes, hilarious notes & jokes', 540, 975);
   c.toBlob(async (b) => {
@@ -85,31 +207,47 @@ async function shareCard() {
 
 function renderDaily(payload) {
   daily = payload;
+  const es = LANG === 'es' && payload.es ? payload.es : null;
   const date = new Date(`${payload.date}T12:00:00`);
-  $('#today-date').textContent = date.toLocaleDateString('en-US', {
+  $('#today-date').textContent = date.toLocaleDateString(LANG === 'es' ? 'es-MX' : 'en-US', {
     weekday: 'long', month: 'long', day: 'numeric',
   });
-  $('#today-text').innerHTML = renderVerseText(payload.verse.text);
-  $('#today-ref').textContent = payload.verse.ref;
+  $('#today-text').innerHTML = renderVerseText(verseText());
+  $('#today-ref').textContent = verseRef();
+  const vs = $('#verse-source'); if (vs) vs.textContent = STRINGS[LANG].verseSource;
+  const gbox = $('#greek-box');
+  if (gbox) {
+    if (payload.verse.gr) {
+      gbox.hidden = false;
+      $('#greek-text').textContent = payload.verse.gr;
+      $('#greek-translit').textContent = payload.verse.grt || '';
+    } else gbox.hidden = true;
+  }
   $('#cross-ref-list').innerHTML = payload.crossReferences.map((r) =>
-    `<div>• <a href="https://www.biblegateway.com/passage/?search=${encodeURIComponent(r)}&amp;version=KJV" target="_blank" rel="noopener">${escapeHtml(r)}</a></div>`
+    `<div>• <a href="https://www.biblegateway.com/passage/?search=${encodeURIComponent(r)}&amp;version=${LANG === 'es' ? 'RVR1909' : 'KJV'}" target="_blank" rel="noopener">${escapeHtml(r)}</a></div>`
   ).join('');
-  $('#reflection-text').textContent = payload.idea;
-  $('#reflection-ritual').textContent = `Today’s practice: ${payload.practice}`;
-  $('#schedule-title').textContent = `${payload.schedule.month} · Step ${payload.schedule.step} — ${payload.schedule.theme}`;
-  $('#schedule-copy').textContent = payload.schedule.pattern;
-  $('#group-conscience').textContent = `Group conscience: ${payload.schedule.groupConscience}`;
-  $('#reading-plan').innerHTML = `<strong>${escapeHtml(payload.readingPlan.today)}</strong> — ${escapeHtml(payload.readingPlan.focus)}. ${escapeHtml(payload.readingPlan.note)}`;
-  $('#meditation-title').textContent = payload.morningMeditation.title;
-  $('#meditation-copy').textContent = payload.morningMeditation.suggestion;
-  $('#share-urgency').textContent = `${payload.share.urgency} ${payload.share.feelGood}`;
-  $('#manifesto-title').textContent = payload.manifesto.title;
-  $('#manifesto-subtitle').textContent = payload.manifesto.subtitle;
-  $('#manifesto-lines').innerHTML = payload.manifesto.lines.map((line) => `<p>${escapeHtml(line)}</p>`).join('');
-  $('#affirmation').textContent = `✨ ${payload.affirmation}`;
-  $('#hope-fact').textContent = payload.hopeAndHumor.note.fact;
-  $('#hope-punch').textContent = payload.hopeAndHumor.note.punchline;
-  $('#hope-joke').textContent = payload.hopeAndHumor.joke;
+  const sched = es ? es.schedule : payload.schedule;
+  $('#reflection-text').textContent = es ? es.idea : payload.idea;
+  $('#reflection-ritual').textContent = `${LANG === 'es' ? 'Práctica de hoy' : 'Today’s practice'}: ${es ? es.practice : payload.practice}`;
+  $('#schedule-title').textContent = `${sched.month} · ${LANG === 'es' ? 'Paso' : 'Step'} ${sched.step} — ${sched.theme}`;
+  $('#schedule-copy').textContent = sched.pattern;
+  $('#group-conscience').textContent = `${LANG === 'es' ? 'Conciencia de grupo' : 'Group conscience'}: ${sched.groupConscience}`;
+  const rp = es ? es.readingPlan : payload.readingPlan;
+  $('#reading-plan').innerHTML = `<strong>${escapeHtml(rp.today)}</strong> — ${escapeHtml(rp.focus)}. ${escapeHtml(rp.note)}`;
+  const med = es ? es.morningMeditation : payload.morningMeditation;
+  $('#meditation-title').textContent = med.title;
+  $('#meditation-copy').textContent = med.suggestion;
+  const share = es ? es.share : payload.share;
+  $('#share-urgency').textContent = `${share.urgency} ${share.feelGood}`;
+  const man = es ? es.manifesto : payload.manifesto;
+  $('#manifesto-title').textContent = man.title;
+  $('#manifesto-subtitle').textContent = man.subtitle;
+  $('#manifesto-lines').innerHTML = man.lines.map((line) => `<p>${escapeHtml(line)}</p>`).join('');
+  $('#affirmation').textContent = `✨ ${es ? es.affirmation : payload.affirmation}`;
+  const hh = es ? es.hopeAndHumor : payload.hopeAndHumor;
+  $('#hope-fact').textContent = hh.note.fact;
+  $('#hope-punch').textContent = hh.note.punchline;
+  $('#hope-joke').textContent = hh.joke;
   try { localStorage.setItem('hope-humor-daily', JSON.stringify(payload)); } catch (e) { /* private mode */ }
 }
 
@@ -132,6 +270,11 @@ async function loadDaily() {
 
 // Greeting mood check-in: supportive suggestions, never demands.
 // Stored only on this phone; nothing is sent anywhere.
+const MOOD_RESPONSES_ES = {
+  good: 'Qué bueno que va bien. Quizá pasa un poco de ese bien a alguien: agradece a una persona, comparte el versículo de hoy o haz una cosa amable mientras el día está brillante.',
+  neutral: 'Neutral es un buen lugar para empezar. Quizá da un paso pequeño y amable: respirar, un vaso de agua, una caminata corta o la práctica de hoy abajo.',
+  rough: 'Lamento que sea un día difícil. No tienes que cargarlo solo: descansa un minuto, busca a una persona de confianza o deja que hoy sea más pequeño y suave. Si podrías hacerte daño, llama o envía un mensaje al 988 en EE. UU. de inmediato.',
+};
 const MOOD_RESPONSES = {
   good: 'Glad it is going well. Maybe pass a little of that good along — thank somebody, share today’s verse, or do one kind thing while the day is bright.',
   neutral: 'Neutral is a fine place to start. Maybe take one small, kind step: a breath, a glass of water, a short walk, or today’s practice below.',
@@ -144,7 +287,7 @@ function renderMood(mood) {
     b.setAttribute('aria-pressed', String(active));
   });
   const el = $('#mood-response');
-  if (el) el.textContent = MOOD_RESPONSES[mood] || '';
+  if (el) el.textContent = (LANG === 'es' ? MOOD_RESPONSES_ES : MOOD_RESPONSES)[mood] || '';
 }
 function initMood() {
   const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
@@ -197,12 +340,16 @@ document.addEventListener('DOMContentLoaded', () => {
   on('#today-share-btn', shareDaily);
   on('#share-app-btn', shareDaily);
   on('#today-listen-btn', speakVerse);
+  on('#greek-listen-btn', speakGreek);
+  on('#lang-en', () => setLang('en'));
+  on('#lang-es', () => setLang('es'));
+  applyLang();
   on('#today-card-btn', shareCard);
   on('#hope-another-btn', () => { noteOffset = (noteOffset + 1) % 31; loadDaily(); });
   on('#hope-share-btn', shareDaily);
   on('#morning-btn', async () => {
     if (!daily) return;
-    const text = `“${daily.verse.text}” — ${daily.verse.ref}`;
+    const text = `“${verseText()}” — ${verseRef()}`;
     if (!('Notification' in window)) { showToast('Open THRONED each morning — same verse for everybody'); return; }
     const perm = await Notification.requestPermission();
     if (perm === 'granted') {
