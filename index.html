@@ -3,8 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Jesus Said</title>
-<meta name="description" content="A red-letter collection of the words of Jesus, gathered by hand.">
+<title>Jesus Said — Free Red-Letter Verses</title>
+<meta property="og:title" content="Jesus Said">
+<meta property="og:description" content="The words Jesus spoke, gathered by Brad's mom and made into a book by Brad. One verse a day, free to share.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jesus-said-app.omegaui.com/">
+<meta name="description" content="Jesus was a man, and these are words he spoke — collected by Brad's mom, shared just as she wrote them down.">
 <meta name="theme-color" content="#ECE1C6">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.svg">
@@ -23,7 +27,13 @@
     <div class="rule"></div>
   </header>
 
-  <main>
+  <div style="margin:12px auto;max-width:560px;padding:14px 16px;border:1px solid #c9b98a;border-radius:14px;background:#fff8e6;text-align:center;font-family:system-ui,sans-serif">
+<div style="font-weight:700">A free gift — thank you for believing</div>
+<div style="font-size:14px;margin:6px 0 10px">1,955 verses of what Jesus said. Brad's mom gathered them; Brad made them into a book to share — just as she wrote them. No cost, no sign-up.</div>
+<button id="share-app-btn" style="background:#8b1e1e;color:#fff;border:0;border-radius:999px;padding:12px 20px;font-weight:700;font-size:16px;min-height:48px">Share Jesus Said</button>
+<div style="font-size:12px;margin-top:8px;color:#666">iPhone: Share → Add to Home Screen &nbsp;·&nbsp; Android: ⋮ → Install app</div></div>
+<script>document.addEventListener('DOMContentLoaded',()=>{const b=document.getElementById('share-app-btn');if(b)b.onclick=async()=>{const d={title:'Jesus Said',text:'Jesus Said — the words he spoke, gathered by Brad\'s mom. Free, one verse a day.',url:'https://jesus-said-app.omegaui.com/'};try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(d.url);b.textContent='Link copied — send it to one person';}}catch(e){}};});</script>
+<main>
 
     <!-- TODAY -->
     <section id="today-view" class="view active">
@@ -42,7 +52,12 @@
             </button>
           </div>
         </div>
-        <div class="today-footer">One verse a day, from her hand to yours.</div>
+        <div class="today-extra">
+          <button class="pill-btn" id="today-listen-btn">▶ Listen</button>
+          <button class="pill-btn" id="today-card-btn">Share card</button>
+          <button class="pill-btn" id="today-another-btn">Another verse</button>
+        </div>
+        <div class="today-footer">One verse a day, from her hand to yours. Thank you for believing — spread the word to one person.</div>
       </div>
     </section>
 
@@ -51,6 +66,7 @@
       <div class="search-wrap">
         <input type="search" id="search-input" class="search-input" placeholder="Search a word, or a reference like &ldquo;John 3&rdquo;&hellip;" autocomplete="off">
       </div>
+      <div class="topics" id="topics" aria-label="Search by topic"></div>
       <div class="result-count" id="result-count"></div>
       <div id="library-list"></div>
     </section>
@@ -62,6 +78,7 @@
     </section>
 
   </main>
+  <footer class="app-footer">Free forever · No sign-up · <a href="https://omegaui.com/support">Help</a> · <a href="https://t.me/glytch_omega">Telegram</a><br>What Jesus said, in red letters (KJV) · Gathered by Brad's mom · Made into a book by Brad Curry</footer>
 
   <!-- Detail overlay -->
   <div class="overlay" id="detail-overlay">
@@ -75,6 +92,8 @@
         <button class="icon-btn" id="sheet-share-btn" aria-label="Share verse">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="10.6" x2="15.4" y2="6.4"/><line x1="8.6" y1="13.4" x2="15.4" y2="17.6"/></svg>
         </button>
+        <button class="pill-btn" id="sheet-listen-btn">▶ Listen</button>
+        <button class="pill-btn" id="sheet-card-btn">Share card</button>
         <button class="icon-btn" id="sheet-close" aria-label="Close">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
         </button>

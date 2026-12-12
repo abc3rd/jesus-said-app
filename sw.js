@@ -1,4 +1,4 @@
-const CACHE = 'jesus-said-v1';
+const CACHE = 'jesus-said-v3';
 const ASSETS = [
   './',
   './index.html',
