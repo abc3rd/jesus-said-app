@@ -30,6 +30,19 @@ Private verse library (api/_verses.js, server-only)
 - Greeting mood check-in (good / neutral / rough) is stored only on the
   phone. Responses are supportive suggestions, never directions, demands,
   coordination, or a reference guide.
+- Daily Reflections schedule: Steps by month in order, January Step One
+  through December Step Twelve. Ideas are paraphrased in our own words,
+  never quoted from AA literature.
+- Group-conscience mentality: we listen first, everybody matters, nobody
+  is in charge, principles before personalities.
+- Correlating Bible cross-references and a 12-month Bible reading plan
+  (one chapter a day) ride with the daily verse.
+- Morning meditation on the throne, inspirational feel-good share urgency
+  ("share it today — somebody may need this hope before noon"), and a
+  personal note for the calendar day that returns on the same date next
+  year (phone-only storage).
+- "Holy Sh*t" manifesto in Brad's voice: grace showing up where nobody
+  expected it, daily only, paperless bathroom book, take what helps.
 
 ## Privacy note
 

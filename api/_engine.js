@@ -64,26 +64,82 @@ const JOKES = [
   'Hope is like toilet paper: best to have it before you really need it.',
 ];
 
-const REFLECTIONS=[
- [/forgive|forgiveness/i,['Matthew 6:14','Luke 17:3','Colossians 3:13'],'Letting go of an old hurt can free the person carrying it. Forgiveness is a practice, not a feeling we wait for.','Pause. Name one resentment quietly, wish that person well, and do one kind thing today.'],
- [/pray|prayer/i,['Matthew 6:6','Luke 11:9','Philippians 4:6'],'A few honest, quiet minutes can settle the mind better than forcing an answer. Ask, listen, then take the next right step.','Sit still for one minute. Breathe slowly, say what is true, and listen before you act.'],
- [/fear|afraid|troubled/i,['Isaiah 41:10','John 14:27','Psalm 56:3'],'Courage is not the absence of fear; it is moving gently through it, one day and sometimes one hour at a time.','Name the fear out loud to a trusted person. Then do the smallest next thing.'],
- [/love|charity/i,['John 13:34','1 Corinthians 13:4','1 John 4:19'],'Love shows up as patience, kindness, and service to the person right in front of us.','Do one useful, unseen kindness for somebody today. Expect nothing back.'],
- [/humble|servant|least|meek/i,['Matthew 20:26','Philippians 2:3','Micah 6:8'],'Humility is not thinking less of ourselves; it is thinking of ourselves less, and letting service lead.','Ask how you can be useful today, then listen more than you talk.'],
- [/give|lend|treasure|rich/i,['Luke 6:38','Acts 20:35','Proverbs 11:25'],'What we give away freely has a way of keeping us free. Generosity loosens the grip of fear and scarcity.','Give time, attention, or help today without keeping score.'],
- [/judge|condemn|hypocrite/i,['Matthew 7:1','Romans 14:13','James 4:11'],'Taking our own inventory first keeps us honest and kind. We can clean our side of the street and leave others to theirs.','Before reacting, ask: what is my part? Make one small amends if one is owed.'],
- [/peace|rest|weary|burden/i,['Matthew 11:28','John 14:27','Psalm 46:10'],'Peace often comes from surrendering what we cannot control and doing only what is ours to do today.','Write down what you can control and what you cannot. Act on the first list only.'],
- [/faith|believe|trust/i,['Matthew 17:20','Hebrews 11:1','Mark 9:24'],'Faith can be as small as willingness: showing up, asking for help, and trusting the process one day at a time.','Take one step you have been putting off, and tell a friend you took it.'],
- [/repent|sin|lost|prodigal/i,['Luke 15:7','Acts 3:19','Psalm 51:10'],'A fresh start begins with honesty. Admitting where we went wrong opens the door to change and repair.','Tell one trusted person the truth about one thing, and make a plan to set it right.'],
- [/light|darkness/i,['John 8:12','Matthew 5:14','Psalm 119:105'],'Bringing things into the light takes away their power. Honesty with ourselves and one other person is a beginning.','Share one hidden worry with a trusted person today.'],
- [/life|eternal|born again/i,['John 10:10','John 3:16','Romans 6:23'],'A new life is built in daily practices: gratitude, honesty, fellowship, and service, repeated quietly.','List three things you are grateful for, and reach out to one person.'],
- [/kingdom|heaven/i,['Matthew 6:33','Luke 17:21','Romans 14:17'],'Seeking first what is right and good puts the rest of life in its proper order, one day at a time.','Choose one right thing over one easy thing today.'],
- [/blessed|mercy|merciful/i,['Matthew 5:7','Micah 6:8','Luke 6:36'],'Mercy received becomes mercy given. Gratitude grows when we pass along the help we were given.','Thank somebody who helped you, and help somebody else in return.'],
- [/truth|free/i,['John 8:32','John 14:6','Ephesians 4:15'],'The truth, faced honestly and spoken kindly, sets people free a little more each day.','Say one true, kind thing you have been avoiding.'],
- [/follow|disciple|cross/i,['Matthew 16:24','Luke 9:23','John 12:26'],'Change is a daily walk, not a single decision. Small faithful steps, repeated, become a new way of living.','Pick one small practice for today and keep it simple.'],
+// Daily Reflections pattern: Steps in month order (January = Step One ...
+// December = Step Twelve). Ideas are paraphrased in our own words, never
+// quoted from AA literature. Group-conscience voice throughout: we listen,
+// we share, nobody is in charge, unity first.
+const MONTHLY_SCHEDULE = [
+  { month:'January', step:1, theme:'Honesty and surrender', pattern:/come unto me|weary|heavy laden|poor in spirit|lost sheep|prodigal/i,
+    idea:'We begin by telling the truth about what we cannot manage alone. Surrender is not giving up; it is making room for help.',
+    practice:'Name one thing you cannot control today, and ask for help with it.',
+    crossReferences:['Matthew 11:28','Luke 15:7','Psalm 51:10'],
+    reading:{ focus:'Beginnings', book:'Genesis', startChapter:1, chapters:31 } },
+  { month:'February', step:2, theme:'Hope and openness', pattern:/believe|faith|ask, and it shall|seek, and ye shall find|knock, and it shall/i,
+    idea:'Hope can start as simple openness: maybe help is possible, maybe today can be different. We do not have to feel it first.',
+    practice:'Stay open to one helpful suggestion today, even if it is small.',
+    crossReferences:['Matthew 7:7','Mark 9:24','Hebrews 11:1'],
+    reading:{ focus:'Freedom and hope', book:'Exodus', startChapter:1, chapters:31 } },
+  { month:'March', step:3, theme:'Trust and turning it over', pattern:/seek ye first|thy will be done|heavenly Father|take no thought/i,
+    idea:'Trust grows when we place our will and our day in bigger hands, then do the next right thing in front of us.',
+    practice:'Pause before reacting. Ask for guidance, listen, then act gently.',
+    crossReferences:['Matthew 6:33','Luke 22:42','Philippians 4:6'],
+    reading:{ focus:'Trust and prayer', book:'Psalms', startChapter:1, chapters:31 } },
+  { month:'April', step:4, theme:'Honest inventory', pattern:/beam|mote|hypocrite|judge not|treasure.*heart/i,
+    idea:'A fearless look at our own patterns clears the fog. We write it down honestly, without shame and without excuses.',
+    practice:'Take ten quiet minutes and note one pattern you want to change.',
+    crossReferences:['Matthew 7:3','Psalm 139:23','Lamentations 3:40'],
+    reading:{ focus:'Wisdom and inventory', book:'Proverbs', startChapter:1, chapters:31 } },
+  { month:'May', step:5, theme:'Admission and being known', pattern:/truth shall make you free|light of the world|darkness|confess/i,
+    idea:'Saying the truth out loud to God, ourselves, and one trusted person takes away secrecy’s power. We are known and still loved.',
+    practice:'Share one honest thing with a trusted person today.',
+    crossReferences:['John 8:32','James 5:16','1 John 1:9'],
+    reading:{ focus:'The kingdom up close', book:'Matthew', startChapter:1, chapters:28 } },
+  { month:'June', step:6, theme:'Readiness to change', pattern:/born again|follow me|deny himself|take up.*cross|repent/i,
+    idea:'Readiness means we stop defending the old ways that hurt us. We become willing, even before we feel able.',
+    practice:'Choose one old habit to loosen today and replace it with a helpful one.',
+    crossReferences:['Matthew 16:24','John 3:3','Romans 12:2'],
+    reading:{ focus:'A new way of living', book:'Acts', startChapter:1, chapters:28 } },
+  { month:'July', step:7, theme:'Humility', pattern:/humble|meek|least|servant|little children|lowly/i,
+    idea:'Humility is right-sizing ourselves: not better, not worse, just honest and teachable. We ask for help removing what blocks us.',
+    practice:'Ask, listen more than you talk, and let somebody else go first.',
+    crossReferences:['Matthew 20:26','Micah 6:8','Philippians 2:3'],
+    reading:{ focus:'Humility and trust', book:'Psalms', startChapter:42, chapters:31 } },
+  { month:'August', step:8, theme:'Willingness to make amends', pattern:/forgive|reconciled|mercy|merciful|peace be/i,
+    idea:'Willingness comes before the hard conversation. We list where harm was done and get honest about our part.',
+    practice:'Write down one relationship that needs repair, and pray or reflect on your part.',
+    crossReferences:['Matthew 5:23','Matthew 6:14','Colossians 3:13'],
+    reading:{ focus:'Willingness and warning', book:'Jeremiah', startChapter:1, chapters:31 } },
+  { month:'September', step:9, theme:'Repair and amends', pattern:/love your enemies|do good|lend, hoping|restore|lost, and is found/i,
+    idea:'Repair is love with its sleeves rolled up. Where we can, we make things right directly and kindly, without causing new harm.',
+    practice:'Take one small repair step today: an apology, a repayment, or a kind word.',
+    crossReferences:['Luke 6:35','Luke 19:8','Romans 12:18'],
+    reading:{ focus:'A new heart', book:'Ezekiel', startChapter:1, chapters:30 } },
+  { month:'October', step:10, theme:'Daily inventory', pattern:/daily bread|watch and pray|forgive us our debts|lead us not into temptation/i,
+    idea:'A short daily check keeps small things small. We notice quickly, admit promptly, and start fresh without drama.',
+    practice:'Tonight, review the day: what went well, what needs repair, what are you grateful for?',
+    crossReferences:['Matthew 6:11','Luke 21:36','Psalm 118:24'],
+    reading:{ focus:'Mercy in daily life', book:'Luke', startChapter:1, chapters:24 } },
+  { month:'November', step:11, theme:'Prayer and meditation', pattern:/when thou prayest|after this manner.*pray|peace I leave|rest unto your souls|pray in secret/i,
+    idea:'Quiet time each morning tunes the heart. We ask for guidance, listen in stillness, and carry that calm into the day.',
+    practice:'Sit for two quiet minutes. Breathe, listen, and carry one word with you.',
+    crossReferences:['Matthew 6:6','John 14:27','Psalm 46:10'],
+    reading:{ focus:'Prayer and meditation', book:'Psalms', startChapter:119, chapters:31 } },
+  { month:'December', step:12, theme:'Service and carrying hope', pattern:/love one another|light of the world|minister|go ye therefore|witnesses|give, and it shall be given/i,
+    idea:'What helped us becomes help for somebody else. Service keeps gratitude alive and turns a good day into a shared one.',
+    practice:'Share today’s verse with one person who may need hope before the day gets going.',
+    crossReferences:['John 13:34','Matthew 5:14','Acts 20:35'],
+    reading:{ focus:'Comfort and service', book:'Isaiah', startChapter:40, chapters:27 } },
+];
+const GROUP_CONSCIENCE = [
+  'We listen first. Everybody’s voice matters, and nobody is in charge.',
+  'Unity first: we can disagree kindly and still walk together.',
+  'Group conscience means patience — we hear each other out before deciding.',
+  'We share experience, not orders. Take what helps, leave the rest.',
+  'Anonymity keeps the focus on hope, not personalities.',
+  'We carry the message, not the mess. Service keeps us humble.',
+  'Principles before personalities, today and every day.',
 ];
 
-const DEFAULT_REFLECTION=[['Psalm 118:24','Lamentations 3:22','Philippians 4:8'],'Gratitude for this one day is enough to begin. We do not have to solve the whole future before breakfast.','Name three good things from the last 24 hours, and do one useful thing for another person.'];
 
 function easternParts(date = new Date()) {
   const parts = new Intl.DateTimeFormat('en-US', {
@@ -99,24 +155,34 @@ function dayOfYear(date = new Date()) {
   return Math.floor((Date.UTC(p.year, p.month - 1, p.day) - Date.UTC(p.year, 0, 0)) / 86400000);
 }
 
-function dailyVerse(day) {
-  const entry = REFLECTIONS[day % REFLECTIONS.length];
-  const pool = VERSES.filter((v) => entry[0].test(v.text));
-  if (!pool.length) return VERSES[day % VERSES.length];
-  return pool[Math.floor(day / REFLECTIONS.length) % pool.length];
+function dailyVerse(day, schedule) {
+  const alternatives = schedule.pattern.source.split('|').map((part) => new RegExp(part, 'i'));
+  const scored = VERSES.map((v) => ({
+    v,
+    score: alternatives.reduce((n, re) => n + (re.test(v.text) ? 1 : 0), 0),
+  })).filter((x) => x.score > 0).sort((a, b) => b.score - a.score || a.v.ref.localeCompare(b.v.ref));
+  if (!scored.length) return VERSES[day % VERSES.length];
+  const pool = scored.slice(0, Math.min(40, scored.length)).map((x) => x.v);
+  return pool[day % pool.length];
 }
 
-function reflectionFor(verse) {
-  const hit = REFLECTIONS.find((r) => r[0].test(verse.text));
-  const data = hit ? [hit[1], hit[2], hit[3]] : DEFAULT_REFLECTION;
-  return { crossReferences: data[0], idea: data[1], practice: data[2] };
+function readingFor(schedule, dayOfMonth) {
+  const r = schedule.reading;
+  const chapter = r.startChapter + ((dayOfMonth - 1) % r.chapters);
+  return {
+    month: schedule.month,
+    focus: r.focus,
+    today: `${r.book} ${chapter}`,
+    note: 'One chapter a day, all year. Read a little, reflect a little, carry one line with you.',
+  };
 }
 
 function getDailyFeed(offset = 0, date = new Date()) {
   const safeOffset = Math.max(0, Math.min(30, Number.parseInt(offset, 10) || 0));
   const day = dayOfYear(date);
   const p = easternParts(date);
-  const verse = dailyVerse(day);
+  const schedule = MONTHLY_SCHEDULE[p.month - 1];
+  const verse = dailyVerse(day, schedule);
   const fact = STINK_FACTS[(day + safeOffset) % STINK_FACTS.length];
   return {
     brand: 'Hope and Humor',
@@ -129,7 +195,37 @@ function getDailyFeed(offset = 0, date = new Date()) {
     access: 'daily-only',
     source: 'Jesus Said verse engine',
     verse,
-    ...reflectionFor(verse),
+    schedule: {
+      month: schedule.month,
+      step: schedule.step,
+      theme: schedule.theme,
+      pattern: 'Daily Reflections schedule: Steps by month, in order. Ideas paraphrased in our own words, never quoted.',
+      groupConscience: GROUP_CONSCIENCE[day % GROUP_CONSCIENCE.length],
+    },
+    crossReferences: schedule.crossReferences,
+    idea: schedule.idea,
+    practice: schedule.practice,
+    readingPlan: readingFor(schedule, p.day),
+    morningMeditation: {
+      title: 'Morning meditation on the throne',
+      suggestion: 'Sit a minute before the day gets loud. Breathe slowly, read the verse twice, sit with the reflection, write one honest note, then enjoy the humor.',
+    },
+    share: {
+      urgency: 'Share it today — somebody may need this hope before noon.',
+      feelGood: 'A small share can turn somebody’s whole morning around.',
+    },
+    manifesto: {
+      title: 'Holy Sh*t',
+      subtitle: 'A Brad-voice manifesto, tastefully dethroned',
+      lines: [
+        'Holy sh*t. That is not cussing at God. That is what slips out when grace shows up where nobody expected it — maybe even on the commode, phone in hand, before the coffee kicks in.',
+        'We are not building a library to show off. The foundation is the words of Jesus, and the public gets one verse a day. Daily only. Enough to carry, enough to share, enough to start again.',
+        'This is the paperless bathroom book for your commode phone — because bathrooms are never paperless. Hope on the throne, humor underneath, and a little light before the day gets loud.',
+        'We listen first. Group conscience, not one loud voice. Nobody is in charge, everybody matters, and we take what helps and leave the rest.',
+        'No demands. No coordinating your life. Just a suggestion, a reflection, a laugh, and a chance to pass it on.',
+        'Share it today. Somebody may need this hope before noon.',
+      ],
+    },
     affirmation: AFFIRMATIONS[day % AFFIRMATIONS.length],
     hopeAndHumor: {
       title: 'Hope and Humor — Dethroning the Crap',

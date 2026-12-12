@@ -96,6 +96,16 @@ function renderDaily(payload) {
   ).join('');
   $('#reflection-text').textContent = payload.idea;
   $('#reflection-ritual').textContent = `Today’s practice: ${payload.practice}`;
+  $('#schedule-title').textContent = `${payload.schedule.month} · Step ${payload.schedule.step} — ${payload.schedule.theme}`;
+  $('#schedule-copy').textContent = payload.schedule.pattern;
+  $('#group-conscience').textContent = `Group conscience: ${payload.schedule.groupConscience}`;
+  $('#reading-plan').innerHTML = `<strong>${escapeHtml(payload.readingPlan.today)}</strong> — ${escapeHtml(payload.readingPlan.focus)}. ${escapeHtml(payload.readingPlan.note)}`;
+  $('#meditation-title').textContent = payload.morningMeditation.title;
+  $('#meditation-copy').textContent = payload.morningMeditation.suggestion;
+  $('#share-urgency').textContent = `${payload.share.urgency} ${payload.share.feelGood}`;
+  $('#manifesto-title').textContent = payload.manifesto.title;
+  $('#manifesto-subtitle').textContent = payload.manifesto.subtitle;
+  $('#manifesto-lines').innerHTML = payload.manifesto.lines.map((line) => `<p>${escapeHtml(line)}</p>`).join('');
   $('#affirmation').textContent = `✨ ${payload.affirmation}`;
   $('#hope-fact').textContent = payload.hopeAndHumor.note.fact;
   $('#hope-punch').textContent = payload.hopeAndHumor.note.punchline;
@@ -148,8 +158,39 @@ function initMood() {
   });
 }
 
+
+// Personal note for this calendar day. Keyed by month-day (not year), so it
+// is visible again on the same date next year. Phone-only, never sent.
+function noteKey() {
+  const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
+  return { today, key: `hope-humor-note-${today.slice(5)}` };
+}
+function initPersonalNote() {
+  const area = $('#personal-note');
+  const savedEl = $('#saved-note');
+  if (!area || !savedEl) return;
+  const { today, key } = noteKey();
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { /* ignore */ }
+  if (saved && saved.text) {
+    area.value = saved.text;
+    savedEl.textContent = saved.date === today
+      ? `Saved for today: “${saved.text}”`
+      : `Your note from ${saved.date} — back again this year: “${saved.text}”`;
+  }
+  const btn = $('#save-note-btn');
+  if (btn) btn.onclick = () => {
+    const text = area.value.trim();
+    if (!text) { showToast('Write one honest line first'); return; }
+    try { localStorage.setItem(key, JSON.stringify({ date: today, text })); } catch (e) { /* private mode */ }
+    savedEl.textContent = `Saved for today — and for this date next year: “${text}”`;
+    showToast('Note saved on this phone');
+  };
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initMood();
+  initPersonalNote();
   loadDaily();
   const on = (id, fn) => { const el = $(id); if (el) el.onclick = fn; };
   on('#today-share-btn', shareDaily);
