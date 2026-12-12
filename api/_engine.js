@@ -141,6 +141,98 @@ const GROUP_CONSCIENCE = [
 ];
 
 
+
+// Spanish daily content (our own translation of the English daily panels).
+const STINK_FACTS_ES=[
+ ['La miel hallada en tumbas egipcias antiguas, de miles de años, todavía era comestible.','La naturaleza empacó un almuerzo sin fecha de vencimiento.'],
+ ['Un pulpo tiene tres corazones y sangre azul.','Y aun así solo necesita una buena mañana.'],
+ ['Botánicamente, los plátanos son bayas, pero las fresas no.','Las etiquetas no siempre cuentan toda la historia.'],
+ ['Los wombats producen excrementos en forma de cubo.','Hasta la naturaleza le gusta todo bien apilado.'],
+ ['Las nutrias marinas suelen tomarse de las manos al flotar para no separarse.','Aférrate a tu gente.'],
+ ['La Torre Eiffel puede crecer unos 15 centímetros en el calor del verano al expandirse el hierro.','El calor ayuda a mantenerse más alto.'],
+ ['Un grupo de flamencos se llama una extravagancia.','Algunas mañanas merecen un poco de extravagancia.'],
+ ['El agua caliente y la fría pueden sonar distinto al servirse, porque la temperatura cambia la viscosidad.','Escucha con atención; los pequeños detalles importan.'],
+ ['Las vacas tienen mejores amigas y se calman cerca de ellas.','Elige bien tu manada.'],
+ ['El unicornio es el animal nacional de Escocia.','Sueña un poco. En algún lugar es oficial.'],
+ ['Los mamuts aún vivían cuando se construía la Gran Pirámide de Guiza.','La historia se cruza más de lo que creemos.'],
+ ['Un día en Venus dura más que un año en Venus.','Algunos días se sienten así. Sigue adelante de todos modos.'],
+ ['Los plátanos son ligeramente radiactivos porque contienen potasio-40.','Estás brillando. Solo un poquito.'],
+ ['El inventor de la lata de Pringles está enterrado en una.','Compromiso con la marca, hasta el final.'],
+ ['Los pulpos pueden saborear con los brazos.','Extiende la mano: podrías aprender algo.'],
+ ['Hay más partidas de ajedrez posibles que átomos en el universo observable.','Tu próximo movimiento importa.'],
+ ['Un rayo es unas cinco veces más caliente que la superficie del sol.','Chispa pequeña, energía grande.'],
+ ['Los ojos de los renos cambian de color con las estaciones, de dorado en verano a azul en invierno.','Una nueva estación puede traer ojos nuevos.'],
+ ['Las primeras naranjas no eran anaranjadas: las variedades del sudeste asiático eran verdes.','Madurar no siempre se ve como esperamos.'],
+ ['El corazón de un camarón está en su cabeza.','Guía con ambos.'],
+ ['Los perezosos pueden contener la respiración más que los delfines, al bajar su ritmo cardíaco.','Ve despacio. Puedes durar.'],
+ ['La rana de bosque puede congelarse sólida en invierno y revivir en primavera.','Las temporadas congeladas no son el final.'],
+ ['Los humanos y las jirafas tienen el mismo número de vértebras en el cuello: siete.','Tenemos más en común de lo que parece.'],
+ ['Un «jiffy» es una unidad real de tiempo en física: cerca de una centésima de segundo en algunas definiciones.','«Vuelvo en un instante» es una promesa real.'],
+ ['Los pepinos de mar respiran por el trasero.','Cada quien tiene su manera de pasar el día.'],
+ ['La luna se aleja de la Tierra unos 3,8 centímetros cada año.','Dale un poco de espacio a las cosas.'],
+ ['Los koalas tienen huellas dactilares muy parecidas a las humanas.','Eres único. Casi.'],
+ ['Un grupo de puercoespines se llama una «prickle».','Acércate con suavidad.'],
+ ['El corazón de una ballena azul es tan grande que un niño pequeño podría nadar por sus arterias.','Corazón grande, vida grande.'],
+ ['Las zanahorias eran moradas antes de que los agricultores holandeses criaran variedades anaranjadas.','Lo original también es hermoso.'],
+ ['Tu nariz puede recordar decenas de miles de olores distintos.','Algo en qué pensar, sin duda.'],
+];
+const AFFIRMATIONS_ES=[
+ 'Sí, podemos: un paso honesto hoy.',
+ 'Hoy es suficiente. Empieza donde estás.',
+ 'Primero gratitud. Luego lo siguiente correcto.',
+ 'No estás solo en este día.',
+ 'Un nuevo comienzo puede empezar esta mañana.',
+ 'Sé útil, sé amable, mantenlo simple.',
+ 'La esperanza es una práctica. Practícala hoy.',
+];
+const JOKES_ES=[
+ '¿Por qué el papel higiénico bajó rodando la colina? Porque iba en racha.',
+ 'Le dije a mi báscula del baño que necesitábamos espacio. Dijo: «Ya estoy bajo mucha presión».',
+ '¿Por qué ascendieron al destapacaños? Siempre estaba a la altura de la ocasión.',
+ 'Mi ducha y yo tenemos una relación seria. Nos vemos cada mañana y ninguno canta afinado.',
+ '¿Por qué fue el jabón a la escuela? Quería empezar limpio.',
+ 'Le pedí motivación al espejo. Dijo: «Estás viendo el problema y la solución».',
+ '¿Por qué se jubiló la toalla? Estaba cansada de que la tiraran.',
+ 'La tapa del inodoro y yo tuvimos una pelea. Estamos trabajando en levantarnos el ánimo.',
+ '¿Por qué rompió el cepillo con la pasta de dientes? Demasiada presión.',
+ 'Traté de atrapar niebla esta mañana. Se me escapó.',
+ '¿Por qué se sonrojó el fregadero? Vio el aderezo de la ensalada.',
+ 'Mi calendario dice que hoy es un nuevo comienzo. Mi ropa sucia dice: «Pruébalo».',
+ '¿Por qué la vela pidió un trabajo? Quería un futuro más brillante.',
+ 'La esperanza es como el papel higiénico: mejor tenerla antes de necesitarla de verdad.',
+];
+const SCHEDULE_ES=[
+ {month:'Enero',theme:'Honestidad y rendición',idea:'Empezamos diciendo la verdad sobre lo que no podemos manejar solos. Rendirse no es darse por vencido; es hacer espacio para la ayuda.',practice:'Nombra una cosa que hoy no puedes controlar y pide ayuda con ella.',focus:'Comienzos',book:'Génesis'},
+ {month:'Febrero',theme:'Esperanza y apertura',idea:'La esperanza puede empezar como simple apertura: quizá la ayuda es posible, quizá hoy puede ser distinto. No tenemos que sentirlo primero.',practice:'Mantente abierto a una sugerencia útil hoy, aunque sea pequeña.',focus:'Libertad y esperanza',book:'Éxodo'},
+ {month:'Marzo',theme:'Confianza y soltar',idea:'La confianza crece cuando ponemos nuestra voluntad y nuestro día en manos más grandes, y luego hacemos lo siguiente correcto que tenemos enfrente.',practice:'Pausa antes de reaccionar. Pide guía, escucha y actúa con suavidad.',focus:'Confianza y oración',book:'Salmos'},
+ {month:'Abril',theme:'Inventario honesto',idea:'Mirar con valentía nuestros propios patrones despeja la niebla. Lo escribimos con honestidad, sin vergüenza y sin excusas.',practice:'Toma diez minutos en silencio y anota un patrón que quieres cambiar.',focus:'Sabiduría e inventario',book:'Proverbios'},
+ {month:'Mayo',theme:'Admisión y ser conocido',idea:'Decir la verdad en voz alta a Dios, a nosotros mismos y a una persona de confianza le quita poder al secreto. Somos conocidos y aun así amados.',practice:'Comparte hoy una cosa honesta con una persona de confianza.',focus:'El reino de cerca',book:'Mateo'},
+ {month:'Junio',theme:'Disposición a cambiar',idea:'Estar dispuestos significa dejar de defender las viejas costumbres que nos dañan. Nos volvemos dispuestos, aun antes de sentirnos capaces.',practice:'Elige hoy un hábito viejo para aflojar y reemplázalo por uno útil.',focus:'Una nueva manera de vivir',book:'Hechos'},
+ {month:'Julio',theme:'Humildad',idea:'La humildad es vernos en nuestro tamaño justo: ni mejores ni peores, solo honestos y enseñables. Pedimos ayuda para quitar lo que nos bloquea.',practice:'Pide, escucha más de lo que hablas y deja que otro pase primero.',focus:'Humildad y confianza',book:'Salmos'},
+ {month:'Agosto',theme:'Disposición a reparar',idea:'La disposición viene antes de la conversación difícil. Anotamos dónde hubo daño y somos honestos sobre nuestra parte.',practice:'Escribe una relación que necesita reparación y reflexiona sobre tu parte.',focus:'Disposición y advertencia',book:'Jeremías'},
+ {month:'Septiembre',theme:'Reparación y enmiendas',idea:'Reparar es amor con las mangas remangadas. Donde podemos, arreglamos las cosas directamente y con amabilidad, sin causar nuevo daño.',practice:'Da hoy un paso pequeño de reparación: una disculpa, un pago o una palabra amable.',focus:'Un corazón nuevo',book:'Ezequiel'},
+ {month:'Octubre',theme:'Inventario diario',idea:'Una revisión diaria corta mantiene pequeño lo pequeño. Notamos pronto, admitimos pronto y empezamos de nuevo sin drama.',practice:'Esta noche revisa el día: qué salió bien, qué necesita reparación, por qué estás agradecido.',focus:'Misericordia en la vida diaria',book:'Lucas'},
+ {month:'Noviembre',theme:'Oración y meditación',idea:'Un tiempo en silencio cada mañana afina el corazón. Pedimos guía, escuchamos en quietud y llevamos esa calma al día.',practice:'Siéntate dos minutos en silencio. Respira, escucha y lleva una palabra contigo.',focus:'Oración y meditación',book:'Salmos'},
+ {month:'Diciembre',theme:'Servicio y llevar esperanza',idea:'Lo que nos ayudó se vuelve ayuda para otra persona. El servicio mantiene viva la gratitud y convierte un buen día en un día compartido.',practice:'Comparte el versículo de hoy con una persona que pueda necesitar esperanza antes de que el día arranque.',focus:'Consuelo y servicio',book:'Isaías'},
+];
+const GROUP_CONSCIENCE_ES=[
+ 'Escuchamos primero. La voz de todos importa y nadie manda.',
+ 'La unidad primero: podemos discrepar con amabilidad y seguir caminando juntos.',
+ 'La conciencia de grupo significa paciencia: nos escuchamos antes de decidir.',
+ 'Compartimos experiencia, no órdenes. Toma lo que ayuda y deja el resto.',
+ 'El anonimato mantiene el enfoque en la esperanza, no en las personalidades.',
+ 'Llevamos el mensaje, no el desastre. El servicio nos mantiene humildes.',
+ 'Principios antes que personalidades, hoy y todos los días.',
+];
+const MANIFESTO_ES=[
+ 'Santo cielo. Eso no es maldecir a Dios. Es lo que se escapa cuando la gracia aparece donde nadie la esperaba, quizá incluso en el baño, teléfono en mano, antes de que el café haga efecto.',
+ 'No estamos construyendo una biblioteca para presumir. El fundamento son las palabras de Jesús, y el público recibe un versículo al día. Solo diario. Suficiente para llevar, suficiente para compartir, suficiente para empezar de nuevo.',
+ 'Este es el libro de baño sin papel para tu teléfono: porque los baños nunca son sin papel. Esperanza en el trono, humor debajo y un poco de luz antes de que el día se ponga ruidoso.',
+ 'Escuchamos primero. Conciencia de grupo, no una sola voz fuerte. Nadie manda, todos importan, y tomamos lo que ayuda y dejamos el resto.',
+ 'Sin exigencias. Sin coordinar tu vida. Solo una sugerencia, una reflexión, una risa y la oportunidad de pasarlo.',
+ 'Compártelo hoy. Alguien puede necesitar esta esperanza antes del mediodía.',
+];
+
 function easternParts(date = new Date()) {
   const parts = new Intl.DateTimeFormat('en-US', {
     timeZone: 'America/New_York', year: 'numeric', month: 'numeric', day: 'numeric',
@@ -235,6 +327,36 @@ function getDailyFeed(offset = 0, date = new Date()) {
       paperlessBathroomBook: 'The paperless bathroom book for your commode phone. Bathrooms are never paperless.',
       note: { fact: fact[0], punchline: fact[1] },
       joke: JOKES[(day + safeOffset) % JOKES.length],
+    },
+    es: {
+      schedule: {
+        month: SCHEDULE_ES[p.month - 1].month,
+        step: schedule.step,
+        theme: SCHEDULE_ES[p.month - 1].theme,
+        pattern: 'Programa de Reflexiones Diarias: los Pasos en orden de mes. Ideas parafraseadas en nuestras propias palabras, nunca citadas.',
+        groupConscience: GROUP_CONSCIENCE_ES[day % GROUP_CONSCIENCE_ES.length],
+      },
+      idea: SCHEDULE_ES[p.month - 1].idea,
+      practice: SCHEDULE_ES[p.month - 1].practice,
+      readingPlan: {
+        focus: SCHEDULE_ES[p.month - 1].focus,
+        today: `${SCHEDULE_ES[p.month - 1].book} ${schedule.reading.startChapter + ((p.day - 1) % schedule.reading.chapters)}`,
+        note: 'Un capítulo al día, todo el año. Lee un poco, reflexiona un poco, lleva una línea contigo.',
+      },
+      morningMeditation: {
+        title: 'Meditación de la mañana en el trono',
+        suggestion: 'Siéntate un minuto antes de que el día se ponga ruidoso. Respira despacio, lee el versículo dos veces, quédate con la reflexión, escribe una nota honesta y luego disfruta el humor.',
+      },
+      share: {
+        urgency: 'Compártelo hoy: alguien puede necesitar esta esperanza antes del mediodía.',
+        feelGood: 'Un pequeño compartir puede cambiar toda la mañana de alguien.',
+      },
+      manifesto: { title: 'Santo cielo', subtitle: 'Un manifiesto, con el trono destronado con gusto', lines: MANIFESTO_ES },
+      affirmation: AFFIRMATIONS_ES[day % AFFIRMATIONS_ES.length],
+      hopeAndHumor: {
+        note: { fact: STINK_FACTS_ES[(day + safeOffset) % STINK_FACTS_ES.length][0], punchline: STINK_FACTS_ES[(day + safeOffset) % STINK_FACTS_ES.length][1] },
+        joke: JOKES_ES[(day + safeOffset) % JOKES_ES.length],
+      },
     },
   };
 }

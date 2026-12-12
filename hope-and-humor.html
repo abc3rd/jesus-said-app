@@ -23,23 +23,25 @@
 <body>
 <div id="app">
   <header class="app-header">
-    <div class="eyebrow">Daily Inspiration &amp; Humor</div>
+    <div class="eyebrow" data-i18n="eyebrow">Daily Inspiration &amp; Humor</div>
     <h1>THRONED</h1>
-    <div class="hope-subtitle">Hope and Humor — Dethroning the Crap</div>
+    <div class="hope-subtitle" data-i18n="subtitle">Hope and Humor — Dethroning the Crap</div>
     <div class="rule"></div>
-    <button id="install-app-btn" class="gift-btn install-btn" hidden>Install THRONED</button>
+    <button id="install-app-btn" class="gift-btn install-btn" hidden data-i18n="install">Install THRONED</button>
+  <div class="ornament" aria-hidden="true"><svg viewBox="0 0 220 44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22h52M162 22h52" opacity=".55"/><path d="M110 6l5 10 11-7-3 13H97l-3-13 11 7z" fill="currentColor" stroke="none" opacity=".9"/><path d="M78 30c6-7 14-10 22-10M142 30c-6-7-14-10-22-10" opacity=".7"/><circle cx="110" cy="34" r="2.4" fill="currentColor" stroke="none"/></svg></div>
+    <div class="lang-toggle" role="group" aria-label="Language / Idioma"><button id="lang-en" class="lang-btn" aria-pressed="true">English</button><button id="lang-es" class="lang-btn" aria-pressed="false">Español</button></div>
   </header>
 
   <main>
     <section class="view active">
       <div class="today-wrap">
         <section class="mood-panel" aria-label="Daily check-in">
-          <div class="mood-title">How’s your day going?</div>
-          <div class="mood-copy">A quick check-in, just for you. Suggestions only — take what helps, leave the rest.</div>
+          <div class="mood-title" data-i18n="moodTitle">How’s your day going?</div>
+          <div class="mood-copy" data-i18n="moodCopy">A quick check-in, just for you. Suggestions only — take what helps, leave the rest.</div>
           <div class="mood-actions" role="group" aria-label="Choose how your day is going">
-            <button class="mood-btn" data-mood="good" aria-pressed="false">👍 Good</button>
-            <button class="mood-btn" data-mood="neutral" aria-pressed="false">😐 Neutral</button>
-            <button class="mood-btn" data-mood="rough" aria-pressed="false">👎 Rough</button>
+            <button class="mood-btn" data-mood="good" aria-pressed="false" data-i18n="moodGood">👍 Good</button>
+            <button class="mood-btn" data-mood="neutral" aria-pressed="false" data-i18n="moodNeutral">😐 Neutral</button>
+            <button class="mood-btn" data-mood="rough" aria-pressed="false" data-i18n="moodRough">👎 Rough</button>
           </div>
           <div id="mood-response" class="mood-response" aria-live="polite"></div>
         </section>
@@ -49,6 +51,14 @@
           <div class="verse-date" id="today-date"></div>
           <p class="verse-text" id="today-text">Loading today’s verse…</p>
           <span class="verse-ref" id="today-ref"></span>
+          <div class="verse-source" id="verse-source"></div>
+          <details class="greek-box" id="greek-box">
+            <summary id="greek-summary">Original Greek</summary>
+            <p class="greek-text" id="greek-text" lang="el"></p>
+            <p class="greek-translit" id="greek-translit"></p>
+            <button class="pill-btn" id="greek-listen-btn">▶ Listen in Greek</button>
+            <div class="greek-source" id="greek-source">Greek Textus Receptus (public domain) · transliteration is a pronunciation guide</div>
+          </details>
           <div class="verse-actions">
             <button class="icon-btn" id="today-share-btn" aria-label="Share today's verse">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="10.6" x2="15.4" y2="6.4"/><line x1="8.6" y1="13.4" x2="15.4" y2="17.6"/></svg>
@@ -56,59 +66,59 @@
           </div>
         </div>
         <div class="today-extra">
-          <button class="pill-btn" id="today-listen-btn">▶ Listen</button>
-          <button class="pill-btn" id="today-card-btn">Share card</button>
-          <button class="pill-btn" id="share-app-btn">Share THRONED</button>
+          <button class="pill-btn" id="today-listen-btn" data-i18n="listen">▶ Listen</button>
+          <button class="pill-btn" id="today-card-btn" data-i18n="shareCard">Share card</button>
+          <button class="pill-btn" id="share-app-btn" data-i18n="shareThroned">Share THRONED</button>
         </div>
 
         <div id="cross-ref" class="daily-panel">
-          <div class="panel-title">Cross-reference</div>
+          <div class="panel-title" data-i18n="crossRef">Cross-reference</div>
           <div id="cross-ref-list" class="panel-copy"></div>
-          <div class="panel-title panel-title-spaced">A quiet reflection</div>
+          <div class="panel-title panel-title-spaced" data-i18n="reflection">A quiet reflection</div>
           <div id="reflection-text" class="panel-copy"></div>
           <div id="reflection-ritual" class="panel-copy panel-soft"></div>
-          <div class="panel-fine">Daily inspiration, not a recovery program. Spiritual, not religious. Take what helps, leave the rest.</div>
-          <div class="panel-title panel-title-spaced" id="schedule-title">This month’s Step</div>
+          <div class="panel-fine" data-i18n="fine1">Daily inspiration, not a recovery program. Spiritual, not religious. Take what helps, leave the rest.</div>
+          <div class="panel-title panel-title-spaced" id="schedule-title" data-i18n="stepTitle">This month’s Step</div>
           <div id="schedule-copy" class="panel-copy"></div>
           <div id="group-conscience" class="panel-copy panel-soft"></div>
-          <div class="panel-title panel-title-spaced">12-month Bible reading plan</div>
+          <div class="panel-title panel-title-spaced" data-i18n="readingTitle">12-month Bible reading plan</div>
           <div id="reading-plan" class="panel-copy"></div>
-          <div class="panel-title panel-title-spaced" id="meditation-title">Morning meditation on the throne</div>
+          <div class="panel-title panel-title-spaced" id="meditation-title" data-i18n="meditationTitle">Morning meditation on the throne</div>
           <div id="meditation-copy" class="panel-copy"></div>
           <div id="share-urgency" class="share-urgency"></div>
           <div id="affirmation" class="affirmation"></div>
-          <div class="center"><button class="pill-btn" id="morning-btn">☀ Morning verse</button></div>
-          <div class="panel-fine center">Same verse for everybody, every morning.</div>
+          <div class="center"><button class="pill-btn" id="morning-btn" data-i18n="morningBtn">☀ Morning verse</button></div>
+          <div class="panel-fine center" data-i18n="sameVerse">Same verse for everybody, every morning.</div>
         </div>
 
         <section id="hope-humor" class="hope-panel" aria-label="Hope and Humor">
-          <div class="hope-eyebrow">Fed daily by the Jesus Said verse engine</div>
-          <h2>🚽 THRONED</h2>
+          <div class="hope-eyebrow" data-i18n="fedDaily">Fed daily by the Jesus Said verse engine</div>
+          <h2 data-i18n="thronedH2">🚽 THRONED</h2>
           <div class="hope-tagline">Hope and Humor — Dethroning the Crap</div>
-          <div class="hope-tagline">Inspiring quotes, hilarious notes &amp; maybe a few jokes.</div>
-          <div class="hope-paperless">The paperless bathroom book for your commode phone. Bathrooms are never paperless.</div>
-          <div class="hope-label">Today’s hilarious note</div>
+          <div class="hope-tagline" data-i18n="hopeSub">Inspiring quotes, hilarious notes &amp; maybe a few jokes.</div>
+          <div class="hope-paperless" data-i18n="paperless">The paperless bathroom book for your commode phone. Bathrooms are never paperless.</div>
+          <div class="hope-label" data-i18n="noteLabel">Today’s hilarious note</div>
           <div id="hope-fact" class="hope-fact"></div>
           <div id="hope-punch" class="hope-punch"></div>
-          <div class="hope-label">And maybe a joke</div>
+          <div class="hope-label" data-i18n="jokeLabel">And maybe a joke</div>
           <div id="hope-joke" class="hope-joke"></div>
           <div class="hope-actions">
-            <button class="pill-btn" id="hope-another-btn">Another note</button>
-            <button class="pill-btn" id="hope-share-btn">Share the hope</button>
-            <a class="pill-btn hope-open" href="index.html">Jesus Said</a>
+            <button class="pill-btn" id="hope-another-btn" data-i18n="anotherNote">Another note</button>
+            <button class="pill-btn" id="hope-share-btn" data-i18n="shareHope">Share the hope</button>
+            <a class="pill-btn hope-open" href="index.html" data-i18n="jesusSaidLink">Jesus Said</a>
           </div>
         </section>
 
         <section class="coupon-game" aria-label="Pick a gift coupon game">
-<div class="coupon-eyebrow" id="coupon-mode">A little Christmas game</div>
-<h2>Pick one. Merry Christmas.</h2>
-<p id="coupon-copy">Pick a card: public gift is 75% off with START75.</p>
+<div class="coupon-eyebrow" id="coupon-mode" data-i18n="couponMode">A little Christmas game</div>
+<h2 id="coupon-h2" data-i18n="couponH2">Pick one. Merry Christmas.</h2>
+<p id="coupon-copy" data-i18n="couponCopy">Pick a card: public gift is 75% off with START75.</p>
 <div class="coupon-cards">
 <button class="coupon-card" data-card="0">🎁 Gift One<small>Tap to reveal</small></button>
 <button class="coupon-card" data-card="1">🎁 Gift Two<small>Tap to reveal</small></button>
 </div>
 <div class="coupon-result" id="coupon-result" aria-live="polite"></div>
-<div class="coupon-fine" id="coupon-fine">75% off start: $7.50 today, then $50/mo. Thru Dec 31.</div>
+<div class="coupon-fine" id="coupon-fine" data-i18n="couponFine">75% off start: $7.50 today, then $50/mo. Thru Dec 31.</div>
 </section>
 <script>
 (function(){
@@ -142,22 +152,22 @@
 })();
 </script>
 <section class="note-panel" aria-label="Personal daily note">
-          <div class="panel-title">Your note for this day</div>
-          <div class="panel-copy">Write one honest line for today. It stays on this phone and comes back on this same date next year.</div>
+          <div class="panel-title" data-i18n="noteTitle">Your note for this day</div>
+          <div class="panel-copy" data-i18n="noteCopy">Write one honest line for today. It stays on this phone and comes back on this same date next year.</div>
           <div id="saved-note" class="saved-note"></div>
           <textarea id="personal-note" rows="3" maxlength="500" placeholder="Today I am grateful for… / Today I need… / Today I learned…"></textarea>
-          <div class="hope-actions"><button class="pill-btn" id="save-note-btn">Save today’s note</button></div>
-          <div class="panel-fine">Private on this phone only. Nothing is sent anywhere.</div>
+          <div class="hope-actions"><button class="pill-btn" id="save-note-btn" data-i18n="saveNote">Save today’s note</button></div>
+          <div class="panel-fine" data-i18n="noteFine">Private on this phone only. Nothing is sent anywhere.</div>
         </section>
 
         <section class="manifesto-panel" aria-label="Holy Sh*t manifesto">
-          <div class="hope-eyebrow">In Brad’s voice</div>
+          <div class="hope-eyebrow" data-i18n="manifestoEyebrow">In Brad’s voice</div>
           <h2 id="manifesto-title">Holy Sh*t</h2>
           <div class="hope-tagline" id="manifesto-subtitle">A manifesto, tastefully dethroned</div>
           <div id="manifesto-lines" class="manifesto-lines"></div>
         </section>
 
-        <div class="today-footer">One verse a day, a little hope, a little humor — pass it on to one person.</div>
+        <div class="today-footer" data-i18n="todayFooter">One verse a day, a little hope, a little humor — pass it on to one person.</div>
       </div>
     </section>
   </main>
