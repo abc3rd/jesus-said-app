@@ -1,10 +1,10 @@
-const CACHE = 'jesus-said-v4';
+const CACHE = 'jesus-said-hope-humor-v5';
 const ASSETS = [
   './',
   './index.html',
+  './hope-and-humor.html',
   './styles.css',
   './app.js',
-  './data.js',
   './manifest.json',
   './icon-192.svg',
   './icon-512.svg'
@@ -26,6 +26,12 @@ self.addEventListener('activate', (e) => {
 
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
+  const url = new URL(e.request.url);
+  // Daily payload is network-first so a new morning means a new verse.
+  if (url.pathname.startsWith('/api/')) {
+    e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
+    return;
+  }
   e.respondWith(
     caches.match(e.request).then((cached) => {
       const fetchPromise = fetch(e.request).then((networkResp) => {

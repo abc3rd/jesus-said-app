@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Jesus Said — Free Red-Letter Verses</title>
-<meta property="og:title" content="Jesus Said">
-<meta property="og:description" content="The words Jesus spoke. One verse a day, free to share.">
+<title>Jesus Said — Hope and Humor Daily</title>
+<meta property="og:title" content="Jesus Said — Hope and Humor">
+<meta property="og:description" content="The words of Jesus, one verse a day. Hope and Humor — Dethroning the Crap: inspiring quotes, hilarious notes &amp; maybe a few jokes.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jesus-said-app.omegaui.com/">
-<meta name="description" content="The words Jesus spoke, in red letters. One verse a day, free to share.">
+<meta name="description" content="The words of Jesus, one verse a day, feeding Hope and Humor — Dethroning the Crap. Inspiring quotes, hilarious notes and jokes.">
 <meta name="theme-color" content="#ECE1C6">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.svg">
@@ -20,34 +20,40 @@
 </head>
 <body>
 <div id="app">
-
   <header class="app-header">
-    <div class="eyebrow">A Red-Letter Collection</div>
+    <div class="eyebrow">A Red-Letter Daily</div>
     <h1>Jesus Said&hellip;</h1>
     <div class="rule"></div>
   </header>
 
-  <div style="margin:12px auto;max-width:560px;padding:14px 16px;border:1px solid #c9b98a;border-radius:14px;background:#fff8e6;text-align:center;font-family:system-ui,sans-serif">
-<div style="font-weight:700">A free gift — thank you for believing</div>
-<div style="font-size:14px;margin:6px 0 10px">1,955 verses of what Jesus said, in red letters. No cost, no sign-up. Given freely — pass it on.</div>
-<button id="share-app-btn" style="background:#8b1e1e;color:#fff;border:0;border-radius:999px;padding:12px 20px;font-weight:700;font-size:16px;min-height:48px">Share Jesus Said</button>
-<div style="font-size:12px;margin-top:8px;color:#666">iPhone: Share → Add to Home Screen &nbsp;·&nbsp; Android: ⋮ → Install app</div></div>
-<script>document.addEventListener('DOMContentLoaded',()=>{const b=document.getElementById('share-app-btn');if(b)b.onclick=async()=>{const d={title:'Jesus Said',text:'Jesus Said — the words he spoke. Free, one verse a day.',url:'https://jesus-said-app.omegaui.com/'};try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(d.url);b.textContent='Link copied — send it to one person';}}catch(e){}};});</script>
-<main>
+  <div class="gift-banner">
+    <div class="gift-title">A free gift — thank you for believing</div>
+    <div class="gift-copy">The foundation is the words of Jesus. One verse a day, free to share. No cost, no sign-up. Given freely — pass it on.</div>
+    <button id="share-app-btn" class="gift-btn">Share Jesus Said</button>
+    <div class="gift-note">iPhone: Share → Add to Home Screen &nbsp;·&nbsp; Android: ⋮ → Install app</div>
+  </div>
 
-    <!-- TODAY -->
+  <main>
     <section id="today-view" class="view active">
       <div class="today-wrap">
+        <section class="mood-panel" aria-label="Daily check-in">
+          <div class="mood-title">How’s your day going?</div>
+          <div class="mood-copy">A quick check-in, just for you. Suggestions only — take what helps, leave the rest.</div>
+          <div class="mood-actions" role="group" aria-label="Choose how your day is going">
+            <button class="mood-btn" data-mood="good" aria-pressed="false">👍 Good</button>
+            <button class="mood-btn" data-mood="neutral" aria-pressed="false">😐 Neutral</button>
+            <button class="mood-btn" data-mood="rough" aria-pressed="false">👎 Rough</button>
+          </div>
+          <div id="mood-response" class="mood-response" aria-live="polite"></div>
+        </section>
+
         <div class="ribbon"></div>
         <div class="verse-card">
           <div class="verse-date" id="today-date"></div>
-          <p class="verse-text" id="today-text"></p>
+          <p class="verse-text" id="today-text">Loading today’s verse…</p>
           <span class="verse-ref" id="today-ref"></span>
           <div class="verse-actions">
-            <button class="icon-btn" id="today-fav-btn" aria-label="Save to favorites">
-              <svg viewBox="0 0 24 24" fill="none"><path d="M12 20.5s-7.5-4.6-10-9.3C0.3 7.8 2 4.5 5.5 4c2.1-.3 4 .8 6.5 3.5C14.5 4.8 16.4 3.7 18.5 4c3.5.5 5.2 3.8 3.5 7.2-2.5 4.7-10 9.3-10 9.3z" fill="currentColor"/></svg>
-            </button>
-            <button class="icon-btn" id="today-share-btn" aria-label="Share verse">
+            <button class="icon-btn" id="today-share-btn" aria-label="Share today's verse">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="10.6" x2="15.4" y2="6.4"/><line x1="8.6" y1="13.4" x2="15.4" y2="17.6"/></svg>
             </button>
           </div>
@@ -55,91 +61,71 @@
         <div class="today-extra">
           <button class="pill-btn" id="today-listen-btn">▶ Listen</button>
           <button class="pill-btn" id="today-card-btn">Share card</button>
-          <button class="pill-btn" id="today-another-btn">Another verse</button>
         </div>
-        <div id="cross-ref" style="margin:16px auto;max-width:560px;text-align:left;background:#fff8e6;border:1px solid #c9b98a;border-radius:14px;padding:16px;font-family:system-ui,sans-serif">
-          <div style="font-weight:700;margin-bottom:8px">Cross-reference</div>
-          <div id="cross-ref-list" style="font-size:15px;line-height:1.7"></div>
-          <div style="font-weight:700;margin:16px 0 6px">A quiet reflection</div>
-          <div id="reflection-text" style="font-size:15px;line-height:1.6"></div>
-          <div id="reflection-ritual" style="font-size:14px;line-height:1.6;margin-top:8px;color:#55483A"></div>
-          <div style="font-size:14px;margin-top:12px">Learn more: <a href="https://www.aa.org/daily-reflections" target="_blank" rel="noopener">Daily Reflections</a> · <a href="https://www.aa.org/the-twelve-steps" target="_blank" rel="noopener">The Twelve Steps</a> · <a href="https://www.aa.org/the-big-book" target="_blank" rel="noopener">The Big Book</a> · <a href="https://www.aa.org/find-aa" target="_blank" rel="noopener">Find a meeting</a></div>
-          <div style="font-size:12px;margin-top:8px;color:#777">Reflection ideas are paraphrased in our own words, inspired by recovery literature. Spiritual, not religious. Take what helps, leave the rest. This is daily inspiration, not a recovery program.</div>
-          <div id="affirmation" style="margin-top:14px;padding:12px;background:#fff;border-radius:10px;font-weight:700;text-align:center"></div>
-          <div style="text-align:center;margin-top:10px"><button class="pill-btn" id="morning-btn">☀ Morning verse</button></div>
-          <div style="font-size:12px;margin-top:6px;color:#777;text-align:center">Same verse for everybody, every morning.</div>
+
+        <div id="cross-ref" class="daily-panel">
+          <div class="panel-title">Cross-reference</div>
+          <div id="cross-ref-list" class="panel-copy"></div>
+          <div class="panel-title panel-title-spaced">A quiet reflection</div>
+          <div id="reflection-text" class="panel-copy"></div>
+          <div id="reflection-ritual" class="panel-copy panel-soft"></div>
+          <div class="panel-copy panel-links">Learn more: <a href="https://www.aa.org/daily-reflections" target="_blank" rel="noopener">Daily Reflections</a> · <a href="https://www.aa.org/the-twelve-steps" target="_blank" rel="noopener">The Twelve Steps</a> · <a href="https://www.aa.org/the-big-book" target="_blank" rel="noopener">The Big Book</a> · <a href="https://www.aa.org/find-aa" target="_blank" rel="noopener">Find a meeting</a></div>
+          <div class="panel-fine">Reflection ideas are paraphrased in our own words, inspired by recovery literature. Spiritual, not religious. Take what helps, leave the rest. This is daily inspiration, not a recovery program.</div>
+          <div class="panel-title panel-title-spaced" id="schedule-title">This month’s Step</div>
+          <div id="schedule-copy" class="panel-copy"></div>
+          <div id="group-conscience" class="panel-copy panel-soft"></div>
+          <div class="panel-title panel-title-spaced">12-month Bible reading plan</div>
+          <div id="reading-plan" class="panel-copy"></div>
+          <div class="panel-title panel-title-spaced" id="meditation-title">Morning meditation on the throne</div>
+          <div id="meditation-copy" class="panel-copy"></div>
+          <div id="share-urgency" class="share-urgency"></div>
+          <div id="affirmation" class="affirmation"></div>
+          <div class="center"><button class="pill-btn" id="morning-btn">☀ Morning verse</button></div>
+          <div class="panel-fine center">Same verse for everybody, every morning.</div>
         </div>
-        <div id="stink" style="margin:16px auto;max-width:560px;text-align:left;background:#eef6e9;border:1px solid #9db98a;border-radius:14px;padding:16px;font-family:system-ui,sans-serif">
-          <div style="font-weight:800;font-size:18px">🚽 Something to Stink About</div>
-          <div style="font-size:13px;color:#555;margin:4px 0 10px">Your daily bathroom read — one astonishing fact, no homework.</div>
-          <div id="stink-fact" style="font-size:16px;line-height:1.6"></div>
-          <div id="stink-punch" style="font-size:15px;line-height:1.6;margin-top:8px;font-style:italic"></div>
-          <div style="margin-top:12px"><button class="pill-btn" id="stink-another-btn">Another fact</button> <button class="pill-btn" id="stink-share-btn">Share fact</button></div>
-        </div>
+
+        <section id="hope-humor" class="hope-panel" aria-label="THRONED — Hope and Humor">
+          <div class="hope-eyebrow">Fed daily by the Jesus Said verse engine</div>
+          <h2>🚽 THRONED</h2>
+          <div class="hope-tagline">Hope and Humor — Dethroning the Crap</div>
+          <div class="hope-tagline">Inspiring quotes, hilarious notes &amp; maybe a few jokes.</div>
+          <div class="hope-paperless">The paperless bathroom book for your commode phone. Bathrooms are never paperless.</div>
+          <div class="hope-label">Today’s hilarious note</div>
+          <div id="hope-fact" class="hope-fact"></div>
+          <div id="hope-punch" class="hope-punch"></div>
+          <div class="hope-label">And maybe a joke</div>
+          <div id="hope-joke" class="hope-joke"></div>
+          <div class="hope-actions">
+            <button class="pill-btn" id="hope-another-btn">Another note</button>
+            <button class="pill-btn" id="hope-share-btn">Share the hope</button>
+            <a class="pill-btn hope-open" href="hope-and-humor.html">Open THRONED</a>
+          </div>
+        </section>
+
+        <section class="note-panel" aria-label="Personal daily note">
+          <div class="panel-title">Your note for this day</div>
+          <div class="panel-copy">Write one honest line for today. It stays on this phone and comes back on this same date next year.</div>
+          <div id="saved-note" class="saved-note"></div>
+          <textarea id="personal-note" rows="3" maxlength="500" placeholder="Today I am grateful for… / Today I need… / Today I learned…"></textarea>
+          <div class="hope-actions"><button class="pill-btn" id="save-note-btn">Save today’s note</button></div>
+          <div class="panel-fine">Private on this phone only. Nothing is sent anywhere.</div>
+        </section>
+
+        <section class="manifesto-panel" aria-label="Holy Sh*t manifesto">
+          <div class="hope-eyebrow">In Brad’s voice</div>
+          <h2 id="manifesto-title">Holy Sh*t</h2>
+          <div class="hope-tagline" id="manifesto-subtitle">A manifesto, tastefully dethroned</div>
+          <div id="manifesto-lines" class="manifesto-lines"></div>
+        </section>
+
         <div class="today-footer">One verse a day. Thank you for believing — spread the word to one person.</div>
       </div>
     </section>
-
-    <!-- LIBRARY -->
-    <section id="library-view" class="view">
-      <div class="search-wrap">
-        <input type="search" id="search-input" class="search-input" placeholder="Search a word, or a reference like &ldquo;John 3&rdquo;&hellip;" autocomplete="off">
-      </div>
-      <div class="topics" id="topics" aria-label="Search by topic"></div>
-      <div class="result-count" id="result-count"></div>
-      <div id="library-list"></div>
-    </section>
-
-    <!-- FAVORITES -->
-    <section id="favorites-view" class="view">
-      <div class="result-count" style="margin-top:14px;">Saved verses</div>
-      <div id="favorites-list"></div>
-    </section>
-
   </main>
-  <footer class="app-footer">Free forever · No sign-up · <a href="https://omegaui.com/support">Help</a> · <a href="https://t.me/glytch_omega">Telegram</a><br>What Jesus said, in red letters (KJV) · An Omega UI gift · Given freely</footer>
 
-  <!-- Detail overlay -->
-  <div class="overlay" id="detail-overlay">
-    <div class="sheet">
-      <p class="verse-text" id="sheet-text"></p>
-      <span class="verse-ref" id="sheet-ref"></span>
-      <div class="verse-actions">
-        <button class="icon-btn" id="sheet-fav-btn" aria-label="Save to favorites">
-          <svg viewBox="0 0 24 24" fill="none"><path d="M12 20.5s-7.5-4.6-10-9.3C0.3 7.8 2 4.5 5.5 4c2.1-.3 4 .8 6.5 3.5C14.5 4.8 16.4 3.7 18.5 4c3.5.5 5.2 3.8 3.5 7.2-2.5 4.7-10 9.3-10 9.3z" fill="currentColor"/></svg>
-        </button>
-        <button class="icon-btn" id="sheet-share-btn" aria-label="Share verse">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="10.6" x2="15.4" y2="6.4"/><line x1="8.6" y1="13.4" x2="15.4" y2="17.6"/></svg>
-        </button>
-        <button class="pill-btn" id="sheet-listen-btn">▶ Listen</button>
-        <button class="pill-btn" id="sheet-card-btn">Share card</button>
-        <button class="icon-btn" id="sheet-close" aria-label="Close">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
-        </button>
-      </div>
-    </div>
-  </div>
-
+  <footer class="app-footer">Free forever · No sign-up · <a href="https://omegaui.com/support">Help</a> · <a href="https://t.me/glytch_omega">Telegram</a><br>What Jesus said, in red letters (KJV) · Hope and Humor daily · An Omega UI gift · Given freely</footer>
   <div class="toast" id="toast"></div>
-
-  <nav class="tabbar">
-    <button class="tab-btn active" data-tab="today">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.3 6.6H21l-5.4 4 2.1 6.6L12 15.8 6.3 19.2l2.1-6.6L3 8.6h6.7z"/></svg>
-      Today
-    </button>
-    <button class="tab-btn" data-tab="library">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
-      Library
-    </button>
-    <button class="tab-btn" data-tab="favorites">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-10-9.3C0.3 7.8 2 4.5 5.5 4c2.1-.3 4 .8 6.5 3.5C14.5 4.8 16.4 3.7 18.5 4c3.5.5 5.2 3.8 3.5 7.2-2.5 4.7-10 9.3-10 9.3z"/></svg>
-      Favorites
-    </button>
-  </nav>
-
 </div>
-
-<script src="data.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

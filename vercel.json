@@ -1,0 +1,1 @@
+{"cleanUrls":true,"headers":[{"headers":[{"key":"Cache-Control","value":"public, s-maxage=3600, stale-while-revalidate=86400"}],"source":"/api/daily"}],"rewrites":[{"destination":"/hope-and-humor.html","has":[{"type":"host","value":"throned.omegaui.com"}],"source":"/"}]}

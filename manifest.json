@@ -1,16 +1,1 @@
-{
-  "name": "Jesus Said",
-  "short_name": "Jesus Said",
-  "description": "The words Jesus spoke. One verse a day, free to share.",
-  "start_url": "./index.html",
-  "scope": "./",
-  "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#ECE1C6",
-  "theme_color": "#ECE1C6",
-  "icons": [
-    { "src": "icon-192.svg", "sizes": "192x192", "type": "image/svg+xml", "purpose": "any" },
-    { "src": "icon-512.svg", "sizes": "512x512", "type": "image/svg+xml", "purpose": "any" },
-    { "src": "icon-512.svg", "sizes": "512x512", "type": "image/svg+xml", "purpose": "maskable" }
-  ]
-}
+{"background_color":"#ECE1C6","description":"The words of Jesus, one verse a day, feeding Hope and Humor — Dethroning the Crap. Inspiring quotes, hilarious notes and jokes.","display":"standalone","icons":[{"purpose":"any","sizes":"192x192","src":"icon-192.svg","type":"image/svg+xml"},{"purpose":"any","sizes":"512x512","src":"icon-512.svg","type":"image/svg+xml"},{"purpose":"maskable","sizes":"512x512","src":"icon-512.svg","type":"image/svg+xml"}],"name":"Jesus Said — Hope and Humor","orientation":"portrait","scope":"./","short_name":"Hope and Humor","start_url":"./index.html","theme_color":"#ECE1C6"}
