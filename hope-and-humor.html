@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hope and Humor — Dethroning the Crap</title>
+<meta property="og:title" content="Hope and Humor — Dethroning the Crap">
+<meta property="og:description" content="Inspiring quotes, hilarious notes &amp; maybe a few jokes. Fed daily by the Jesus Said verse engine.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jesus-said-app.omegaui.com/hope-and-humor.html">
+<meta name="description" content="Hope and Humor — Dethroning the Crap. Inspiring quotes, hilarious notes and jokes, fed daily by the Jesus Said verse engine.">
+<meta name="theme-color" content="#ECE1C6">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.svg">
+<link rel="icon" href="icon-192.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Hope and Humor">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header class="app-header">
+    <div class="eyebrow">Daily Inspiration &amp; Humor</div>
+    <h1>Hope and Humor</h1>
+    <div class="hope-subtitle">Dethroning the Crap</div>
+    <div class="rule"></div>
+  </header>
+
+  <main>
+    <section class="view active">
+      <div class="today-wrap">
+        <section class="mood-panel" aria-label="Daily check-in">
+          <div class="mood-title">How’s your day going?</div>
+          <div class="mood-copy">A quick check-in, just for you. Suggestions only — take what helps, leave the rest.</div>
+          <div class="mood-actions" role="group" aria-label="Choose how your day is going">
+            <button class="mood-btn" data-mood="good" aria-pressed="false">👍 Good</button>
+            <button class="mood-btn" data-mood="neutral" aria-pressed="false">😐 Neutral</button>
+            <button class="mood-btn" data-mood="rough" aria-pressed="false">👎 Rough</button>
+          </div>
+          <div id="mood-response" class="mood-response" aria-live="polite"></div>
+        </section>
+
+        <div class="ribbon"></div>
+        <div class="verse-card">
+          <div class="verse-date" id="today-date"></div>
+          <p class="verse-text" id="today-text">Loading today’s verse…</p>
+          <span class="verse-ref" id="today-ref"></span>
+          <div class="verse-actions">
+            <button class="icon-btn" id="today-share-btn" aria-label="Share today's verse">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="10.6" x2="15.4" y2="6.4"/><line x1="8.6" y1="13.4" x2="15.4" y2="17.6"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="today-extra">
+          <button class="pill-btn" id="today-listen-btn">▶ Listen</button>
+          <button class="pill-btn" id="today-card-btn">Share card</button>
+          <button class="pill-btn" id="share-app-btn">Share Hope and Humor</button>
+        </div>
+
+        <div id="cross-ref" class="daily-panel">
+          <div class="panel-title">Cross-reference</div>
+          <div id="cross-ref-list" class="panel-copy"></div>
+          <div class="panel-title panel-title-spaced">A quiet reflection</div>
+          <div id="reflection-text" class="panel-copy"></div>
+          <div id="reflection-ritual" class="panel-copy panel-soft"></div>
+          <div class="panel-fine">Daily inspiration, not a recovery program. Spiritual, not religious. Take what helps, leave the rest.</div>
+          <div id="affirmation" class="affirmation"></div>
+          <div class="center"><button class="pill-btn" id="morning-btn">☀ Morning verse</button></div>
+          <div class="panel-fine center">Same verse for everybody, every morning.</div>
+        </div>
+
+        <section id="hope-humor" class="hope-panel" aria-label="Hope and Humor">
+          <div class="hope-eyebrow">Fed daily by the Jesus Said verse engine</div>
+          <h2>🚽 Hope and Humor — Dethroning the Crap</h2>
+          <div class="hope-tagline">Inspiring quotes, hilarious notes &amp; maybe a few jokes.</div>
+          <div class="hope-paperless">The paperless bathroom book for your commode phone. Bathrooms are never paperless.</div>
+          <div class="hope-label">Today’s hilarious note</div>
+          <div id="hope-fact" class="hope-fact"></div>
+          <div id="hope-punch" class="hope-punch"></div>
+          <div class="hope-label">And maybe a joke</div>
+          <div id="hope-joke" class="hope-joke"></div>
+          <div class="hope-actions">
+            <button class="pill-btn" id="hope-another-btn">Another note</button>
+            <button class="pill-btn" id="hope-share-btn">Share the hope</button>
+            <a class="pill-btn hope-open" href="index.html">Jesus Said</a>
+          </div>
+        </section>
+
+        <div class="today-footer">One verse a day, a little hope, a little humor — pass it on to one person.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">Free forever · No sign-up · <a href="https://omegaui.com/support">Help</a> · <a href="https://t.me/glytch_omega">Telegram</a><br>Hope and Humor daily · Fed by the Jesus Said verse engine · Given freely</footer>
+  <div class="toast" id="toast"></div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
