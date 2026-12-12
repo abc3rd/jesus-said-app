@@ -185,10 +185,10 @@
    var r=document.getElementById('coupon-result');
    if(gated && +b.dataset.card===gated.win){
      b.innerHTML=gated.winLabel;
-     r.innerHTML=gated.winText+'<br><a href="'+gated.link+'">'+gated.claimText+'</a>';
+     r.innerHTML=gated.winText+'<br><a data-tunnel href="'+gated.link+'">'+gated.claimText+'</a>';
    }else{
      b.innerHTML='75% OFF<small>START75</small>';
-     r.innerHTML='You got 75% off. Merry Christmas.<br><a href="'+start75+'">Claim 75% off — $7.50 today, then $50/mo</a>';
+     r.innerHTML='You got 75% off. Merry Christmas.<br><a data-tunnel href="'+start75+'">Claim 75% off — $7.50 today, then $50/mo</a>';
    }
   });
  });
@@ -219,6 +219,7 @@
   <div class="toast" id="toast"></div>
 </div>
 <script src="app.js"></script>
-<script src="tunnel.js" defer></script>
+<script src="tunnel.js" data-theme="throned" defer></script>
+<script>document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#today-share-btn,#today-card-btn,#share-app-btn,#hope-share-btn");if(b&&window.OmegaTunnel)OmegaTunnel.flash("<b>Share the hope</b>",650);},true);</script>
 </body>
 </html>
