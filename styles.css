@@ -346,3 +346,57 @@ body{background:linear-gradient(180deg,#e8dcc0,#d9c9a3 40%,#cbb98f)}
 .christmas-banner-text{font-family:'Great Vibes','Snell Roundhand','Brush Script MT',cursive;font-size:clamp(52px,14.5vw,96px);font-weight:400;line-height:1.05;letter-spacing:.01em;white-space:nowrap;color:#fdf6e0;text-shadow:0 2px 14px rgba(0,0,0,.5),0 0 26px rgba(234,0,234,.28);margin-top:-44px;position:relative}
 .christmas-banner-text::before,.christmas-banner-text::after{content:"✦";color:#ea00ea;font-size:.32em;vertical-align:middle;margin:0 .18em}
 @media (max-width:420px){.christmas-wreath{height:72px}.christmas-banner-text{font-size:clamp(46px,15vw,64px);margin-top:-38px}}
+
+/* Royal robe + spinner palette (Brad 2026-12-12): purple robe Jesus wore,
+   earth cream retained, magenta accents stay, spinner four colors sampled
+   from spiral logo asset (echoing-palette-system.md): magenta #EA00EA,
+   red #D60B8A, green #8AC71B, blue #2E36DC, purple bridge #901BD9.
+   Distinct from Omega dark and SCR ranch palettes. */
+:root{--robe:#3d145e;--robe-deep:#2a0d42;--echo-purple:#901bd9;--echo-red:#d60b8a;--echo-green:#8ac71b;--echo-blue:#2e36dc}
+body{background:linear-gradient(180deg,#f3e8cf,#e7d7b4 42%,#d9c49a)}
+.christmas-banner{background:linear-gradient(180deg,var(--robe-deep),#4a1a6e)}
+.app-header{background:radial-gradient(circle at 50% -20%,rgba(234,0,234,.34),transparent 55%),radial-gradient(circle at 12% 110%,rgba(46,54,220,.35),transparent 50%),radial-gradient(circle at 88% 110%,rgba(138,199,27,.22),transparent 50%),linear-gradient(160deg,var(--robe-deep),var(--robe) 55%,#5b21a8)}
+.app-header .eyebrow{color:#f0c9f0}
+.verse-card{border-top:6px solid var(--magenta-deep);background:linear-gradient(180deg,#fffaf0,#f6efdd)}
+.mood-panel{border-top:4px solid var(--echo-blue)}
+.daily-panel{border-top:4px solid #5f8f12}
+.hope-panel{border-top:5px solid var(--echo-green);background:linear-gradient(180deg,#f2f8e8,#eef6e9)}
+.note-panel{border-top:4px solid var(--echo-blue)}
+.manifesto-panel{background:linear-gradient(160deg,var(--robe-deep),var(--robe));border-top:5px solid var(--magenta)}
+.coupon-game{background:linear-gradient(160deg,var(--robe-deep),#57186e);border-color:var(--echo-red)}
+.coupon-card{border-color:rgba(214,11,138,.75)}
+.gift-banner{border-top:4px solid var(--echo-red)}
+.ribbon{background:linear-gradient(180deg,var(--magenta),var(--echo-purple))}
+.lang-btn{border-color:var(--magenta)}
+.lang-btn.active{background:linear-gradient(135deg,var(--magenta-deep),var(--echo-purple))}
+
+/* Quick-press feel */
+*{-webkit-tap-highlight-color:transparent}
+button,.pill-btn,.coupon-card,.mood-btn,.lang-btn{touch-action:manipulation;transition:transform .12s ease,background .15s ease,box-shadow .15s ease}
+button:active,.pill-btn:active,.mood-btn:active,.lang-btn:active{transform:scale(.96)}
+.coupon-card:active{transform:scale(.97)}
+.pill-btn:active{background:linear-gradient(135deg,var(--magenta-deep),var(--echo-purple));color:#fff}
+.swipe-hint{text-align:center;font-family:var(--ui);font-size:12px;color:var(--ink-soft);margin-top:8px;opacity:.8}
+.verse-card,#hope-humor{touch-action:pan-y}
+
+/* Subscribe registration */
+.subscribe-card{margin:14px auto;max-width:560px;background:linear-gradient(180deg,#fffaf0,#f6efdd);border:1px solid rgba(144,27,217,.4);border-top:5px solid var(--echo-purple);border-radius:20px;box-shadow:0 14px 30px rgba(42,13,66,.25);padding:18px 18px 14px;font-family:var(--ui);text-align:center;transition:opacity .35s ease,transform .35s ease}
+.subscribe-card[hidden]{display:none}
+.subscribe-card.sub-done{opacity:0;transform:translateY(-8px)}
+.subscribe-eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--echo-purple);font-weight:800}
+.subscribe-card h2{font-family:var(--display);font-size:30px;margin:4px 0 6px;color:var(--robe)}
+.subscribe-card p{font-size:14.5px;line-height:1.55;color:var(--ink-soft);margin:0 0 14px}
+.subscribe-card form{display:flex;flex-direction:column;gap:10px;text-align:left}
+.subscribe-card label{font-size:13px;font-weight:700;color:var(--robe);display:flex;flex-direction:column;gap:5px}
+.subscribe-card input[type=text],.subscribe-card input[type=email],.subscribe-card input[type=tel]{width:100%;box-sizing:border-box;padding:13px 14px;border:1.5px solid rgba(144,27,217,.45);border-radius:12px;background:#fff;font-family:var(--ui);font-size:16px;color:var(--ink)}
+.subscribe-card input:focus{outline:3px solid rgba(234,0,234,.35);border-color:var(--magenta-deep)}
+.sub-honeypot{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.sub-consent{flex-direction:row!important;align-items:flex-start;gap:10px!important;font-weight:600!important;line-height:1.45}
+.sub-consent input{width:22px;height:22px;flex:0 0 auto;accent-color:var(--magenta-deep);margin-top:1px}
+.subscribe-btn{background:linear-gradient(135deg,var(--magenta-deep),var(--echo-purple));color:#fff;border:0;border-radius:999px;padding:15px 20px;font-family:var(--ui);font-weight:800;font-size:17px;min-height:54px;cursor:pointer;box-shadow:0 8px 20px rgba(168,0,168,.35)}
+.subscribe-btn:disabled{opacity:.6}
+.subscribe-skip{background:none;border:0;color:var(--ink-soft);font-family:var(--ui);font-size:14px;font-weight:600;text-decoration:underline;padding:8px;cursor:pointer;min-height:44px}
+.subscribe-msg{font-size:14px;font-weight:700;color:var(--echo-red);text-align:center}
+.subscribe-msg:empty{display:none}
+.subscribe-privacy{font-size:11.5px;color:var(--ink-soft);text-align:center;line-height:1.5}
+.subscribe-thanks{font-size:17px;font-weight:800;color:var(--robe);text-align:center;padding:14px 6px;line-height:1.5}
