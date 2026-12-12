@@ -12,7 +12,7 @@ Private verse library (api/_verses.js, server-only)
   -> Jesus Said verse engine (api/_engine.js, server-only)
   -> GET /api/daily (today's verse only, Eastern date)
   -> Jesus Said app (index.html)
-  -> Hope and Humor app (hope-and-humor.html)
+  -> Hope and Humor app (hope-and-humor.html, throned.omegaui.com)
 ```
 
 ## Public rules
