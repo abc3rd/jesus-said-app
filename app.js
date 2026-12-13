@@ -238,6 +238,7 @@ function renderDaily(payload) {
   });
   $('#today-text').innerHTML = renderVerseText(verseText());
   $('#today-ref').textContent = verseRef();
+  if (window.renderTeaching) window.renderTeaching(payload.verse.ref, payload.verse.text);
   const vs = $('#verse-source'); if (vs) vs.textContent = STRINGS[LANG].verseSource;
   const gbox = $('#greek-box');
   if (gbox) {
