@@ -26,20 +26,26 @@ button:disabled{opacity:.6}
 <body>
 <div class="wrap">
 <div class="garland">🌸🎄🌹🎀🌺</div>
-<h1>Merry Christmas, Mom</h1>
-<p class="sub">If you find anything wrong in the Jesus Said verses, tell us here and send a screenshot — we'll fix it. Thank you for helping keep every word right. 💐</p>
+<h1>Submit edit now</h1>
+<p class="sub">Found something wrong? Send a screenshot of the error, tell us the fix it needs, and add a picture showing why. Every submission is double-checked against the King James Bible and confirmed by Brad before any edit is made. 🌸🎄</p>
 <div class="card">
 <label for="name">Your name</label>
-<input id="name" value="Daphne Taylor" autocomplete="name">
+<input id="name" placeholder="Your name (optional)" autocomplete="name">
 <label for="ref">Which verse? (if you know it)</label>
 <input id="ref" placeholder="Example: John 15:17">
-<label for="wrong">What's wrong?</label>
-<textarea id="wrong" placeholder="Tell us what looks wrong…"></textarea>
+<label for="wrong">What fix does it need?</label>
+<textarea id="wrong" placeholder="Tell us the error and the fix it needs…"></textarea>
 <label>Screenshot</label>
 <label class="filebtn" for="shot">📷 Tap here to add your screenshot</label>
 <input id="shot" type="file" accept="image/*" hidden>
 <img id="preview" alt="Your screenshot preview">
-<button id="send">Send it to Brad 🌸</button>
+<label>Picture of the reason / contradicting details (optional)</label>
+<label class="filebtn" for="support">🌸 Tap here to add a supporting picture</label>
+<input id="support" type="file" accept="image/*" hidden>
+<img id="preview2" alt="Supporting picture preview" style="max-width:100%;border-radius:14px;margin-top:12px;display:none">
+<label for="contact">Email or phone (optional, if we may reply)</label>
+<input id="contact" autocomplete="email">
+<button id="send">Submit edit now 🌸</button>
 <div id="msg" role="status"></div>
 </div>
 <p class="foot">With love and thanks, from Brad 🎄</p>
@@ -47,8 +53,9 @@ button:disabled{opacity:.6}
 <script>
 const SB_URL='https://nrvxfjnpfiuutuuepjxj.supabase.co';
 const SB_KEY='sb_publishable_S97Y-Rfsqeq6UKZU3JXkgw_aAMHdaYc';
-let shotData='';
-document.getElementById('shot').addEventListener('change',e=>{
+let shotData='',supportData='';
+const q=new URLSearchParams(location.search);if(q.get('name'))document.getElementById('name').value=q.get('name');if(q.get('ref'))document.getElementById('ref').value=q.get('ref');
+function loadImg(inputId,previewId,setter){document.getElementById(inputId).addEventListener('change',e=>{
   const f=e.target.files[0]; if(!f)return;
   const img=new Image();
   img.onload=()=>{
@@ -56,30 +63,32 @@ document.getElementById('shot').addEventListener('change',e=>{
     const c=document.createElement('canvas');
     c.width=Math.round(img.width*scale); c.height=Math.round(img.height*scale);
     c.getContext('2d').drawImage(img,0,0,c.width,c.height);
-    shotData=c.toDataURL('image/jpeg',0.82);
-    const p=document.getElementById('preview'); p.src=shotData; p.style.display='block';
+    setter(c.toDataURL('image/jpeg',0.82));
+    const p=document.getElementById(previewId); p.src=c.toDataURL('image/jpeg',0.82); p.style.display='block';
     URL.revokeObjectURL(img.src);
   };
   img.src=URL.createObjectURL(f);
-});
+});}
+loadImg('shot','preview',v=>shotData=v);
+loadImg('support','preview2',v=>supportData=v);
 document.getElementById('send').addEventListener('click',async()=>{
   const btn=document.getElementById('send'),msg=document.getElementById('msg');
   const wrong=document.getElementById('wrong').value.trim();
   if(!wrong&&!shotData){msg.textContent='Please tell us what looks wrong, or add a screenshot. 🌸';return;}
   btn.disabled=true; msg.textContent='Sending…';
   try{
-    const row={name:document.getElementById('name').value.trim()||'Daphne Taylor',
+    const row={name:document.getElementById('name').value.trim(),
       verse_ref:document.getElementById('ref').value.trim(),
-      whats_wrong:wrong,screenshot_data:shotData||null,source:'daphne-throned-correction'};
+      whats_wrong:wrong,screenshot_data:shotData||null,supporting_data:supportData||null,contact:document.getElementById('contact').value.trim(),status:'pending-brad',source:'throned-submit-edit'};
     const r=await fetch(SB_URL+'/rest/v1/throned_verse_corrections',{method:'POST',
       headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},
       body:JSON.stringify(row)});
     if(!r.ok)throw new Error(r.status);
-    msg.textContent='Thank you, Mom! 💐 Brad got it and we will fix it.';
+    msg.textContent='Thank you! 💐 Your edit is queued. Glytch will double-check it against the King James Bible and Brad will confirm before any change is made.';
     btn.textContent='Sent 🌸🎄';
   }catch(err){
     btn.disabled=false;
-    msg.textContent='Oh no, it did not send. Please tap Send again, or message Brad the screenshot.';
+    msg.textContent='Oh no, it did not send. Please tap Submit again.';
   }
 });
 </script>
