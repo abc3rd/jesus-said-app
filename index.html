@@ -114,6 +114,13 @@
           <button class="pill-btn" id="share-app-btn" data-i18n="shareThroned">Share THRONED</button>
         </div>
 
+
+        <a class="crowned-card" href="https://crowned.omegaui.com/" data-tunnel>
+          <span class="crowned-title" data-i18n="crownedTitle">👑 Crowned</span>
+          <span class="crowned-copy" data-i18n="crownedCopy">Bible memorization journey for families — walk through John, pick your jewel, build your crown.</span>
+          <span class="crowned-go" data-i18n="crownedGo">Open Crowned →</span>
+        </a>
+
         <div id="cross-ref" class="daily-panel">
           <div class="panel-title" data-i18n="crossRef">Cross-reference</div>
           <div id="cross-ref-list" class="panel-copy"></div>
@@ -210,6 +217,19 @@
           <div id="manifesto-lines" class="manifesto-lines"></div>
         </section>
 
+
+        <section class="proverb-panel" id="daily-proverb" aria-label="Daily Proverb">
+          <div class="hope-eyebrow" id="proverb-eyebrow">Daily Proverb</div>
+          <h2 id="proverb-title">Proverbs</h2>
+          <p class="panel-copy" id="proverb-summary"></p>
+          <div class="hope-actions">
+            <button class="pill-btn" id="proverb-toggle" aria-expanded="false">Click to read all</button>
+            <button class="pill-btn" id="proverb-listen">▶ Listen</button>
+          </div>
+          <div id="proverb-full" class="proverb-full" hidden></div>
+          <div class="panel-fine" id="proverb-source">King James Version · chapter for today’s date</div>
+        </section>
+
         <div class="today-footer" data-i18n="todayFooter">One verse a day, a little hope, a little humor — pass it on to one person.</div>
       </div>
     </section>
@@ -219,6 +239,7 @@
   <div class="toast" id="toast"></div>
 </div>
 <script src="app.js"></script>
+<script src="proverb.js" defer></script>
 <script src="tunnel.js" data-theme="throned" defer></script>
 <script>document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#today-share-btn,#today-card-btn,#share-app-btn,#hope-share-btn");if(b&&window.OmegaTunnel)OmegaTunnel.flash("<b>Share the hope</b>",650);},true);</script>
 <a href="/correction" style="position:fixed;right:14px;bottom:14px;z-index:9999;background:linear-gradient(135deg,#C2185B,#EA00EA);color:#fff;font-family:Georgia,serif;font-size:16px;padding:13px 18px;border-radius:999px;text-decoration:none;box-shadow:0 6px 20px rgba(194,24,91,.4)">🌸 Submit edit now</a>
