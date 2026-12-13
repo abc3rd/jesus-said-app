@@ -68,6 +68,7 @@ const STRINGS = {
     subError: 'That did not go through — please try again in a moment.',
     swipeHint: 'Swipe verse: ← share · listen →',
     notePlaceholder: 'Today I am grateful for… / Today I need… / Today I learned…',
+    crownedTitle: '👑 Crowned', crownedCopy: 'Bible memorization journey for families — walk through John, pick your jewel, build your crown.', crownedGo: 'Open Crowned →',
   },
   es: {
     christmasBanner: 'Feliz Navidad', eyebrow: 'Inspiración y humor diarios', eyebrow2: 'Un diario de letras rojas',
@@ -114,6 +115,7 @@ const STRINGS = {
     subError: 'No se pudo enviar — inténtalo de nuevo en un momento.',
     swipeHint: 'Desliza el versículo: ← compartir · escuchar →',
     notePlaceholder: 'Hoy estoy agradecido por… / Hoy necesito… / Hoy aprendí…',
+    crownedTitle: '👑 Coronado', crownedCopy: 'Un viaje familiar para memorizar la Biblia: camina por Juan, elige tu joya, construye tu corona.', crownedGo: 'Abrir Coronado →',
   },
 };
 const BOOK_ES = { Matthew: 'Mateo', Mark: 'Marcos', Luke: 'Lucas', John: 'Juan', Acts: 'Hechos', '1 Corinthians': '1 Corintios', '2 Corinthians': '2 Corintios', Revelation: 'Apocalipsis' };
