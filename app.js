@@ -248,9 +248,10 @@ function renderDaily(payload) {
       $('#greek-translit').textContent = payload.verse.grt || '';
     } else gbox.hidden = true;
   }
-  $('#cross-ref-list').innerHTML = payload.crossReferences.map((r) =>
-    `<div>• <a href="https://www.biblegateway.com/passage/?search=${encodeURIComponent(r)}&amp;version=${LANG === 'es' ? 'RVR1909' : 'KJV'}" target="_blank" rel="noopener">${escapeHtml(r)}</a></div>`
-  ).join('');
+  $('#cross-ref-list').innerHTML = payload.crossReferences.map((r, i) => {
+    const topic = (payload.crossReferenceTopics || [])[i];
+    return `<div>• <a href="https://www.biblegateway.com/passage/?search=${encodeURIComponent(r)}&amp;version=${LANG === 'es' ? 'RVR1909' : 'KJV'}" target="_blank" rel="noopener">${escapeHtml(r)}</a>${topic ? ` — ${escapeHtml(topic)}` : ''}</div>`;
+  }).join('') + (payload.crossReferenceNote ? `<div class="panel-fine">${escapeHtml(payload.crossReferenceNote)}</div>` : '');
   const sched = es ? es.schedule : payload.schedule;
   $('#reflection-text').textContent = es ? es.idea : payload.idea;
   $('#reflection-ritual').textContent = `${LANG === 'es' ? 'Práctica de hoy' : 'Today’s practice'}: ${es ? es.practice : payload.practice}`;

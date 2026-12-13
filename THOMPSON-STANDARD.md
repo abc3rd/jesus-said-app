@@ -17,13 +17,24 @@ in the red letters (words of Jesus).
   Entries whose verse is only partly red-letter may omit ES/GR rather than include
   narration; UI falls back safely.
 
-## Cross-references
-- 36 monthly cross-references, each verified a valid KJV reference and labeled
-  with its topic (`crossReferenceTopics`).
-- Topics correlate thematically with Thompson Chain-Reference subject areas.
-  Thompson chain numbers/apparatus are Zondervan-copyrighted and are NOT
-  reproduced. Exact Thompson chain correlation requires a licensed source or
-  Brad's physical copy — do not fabricate it.
+## Cross-references (per-verse system, 2026-12-13)
+- Brad norm: cross-references are a great guess at correlation, a matter of
+  opinion, not truth. Verse text is truth/ultimate. UI/API label:
+  "Suggested cross-references — correlations for study; the verse above is
+  exact KJV red-letter." Never present cross-references as verified truth
+  or Thompson apparatus.
+- `api/_crossrefs.js`: top 3 suggested cross-references for every one of the
+  2,029 library entries (6,087 references, all validated as existing verses).
+  Source: OpenBible.info Bible Cross References (CC-BY,
+  https://www.openbible.info/labs/cross-references/), compiled primarily from
+  the public-domain Treasury of Scripture Knowledge, ranked by reader votes;
+  gaps filled from incoming/adjacent-verse links in the same dataset.
+- Thompson-margin overrides from Brad's own photos (factual references he
+  supplied; chain numbers/apparatus NOT reproduced): John 8:12 ->
+  1 John 2:10, John 10:27, John 12:35; John 15:17 -> John 15:12, John 13:34,
+  1 John 3:23. Override source is marked in the data per entry.
+- Monthly sets are theme references only (`themeReferences`), labeled theme,
+  never the verse's cross-references.
 - Non-red-letter references are cross-references only, never words of Jesus.
 
 ## Verification (2026-12-12)
