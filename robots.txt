@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://throned.omegaui.com/sitemap.xml
