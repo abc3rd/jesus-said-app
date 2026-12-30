@@ -3,6 +3,13 @@
 // one daily payload from /api/daily; they never receive the library.
 const VERSES = require('./_verses');
 const CROSSREFS = require('./_crossrefs');
+// A cross-reference is labelled 'Words of Jesus' only when that reference is itself
+// in the red-letter library; otherwise the generic label is dropped (left blank).
+const RED_LETTER_REFS = new Set(VERSES.map((v) => v.ref));
+function honestTopics(refs, topics) {
+  if (!Array.isArray(refs) || !Array.isArray(topics)) return topics;
+  return topics.map((t, i) => (t === 'Words of Jesus' && !RED_LETTER_REFS.has(refs[i]) ? '' : t));
+}
 
 const STINK_FACTS=[
  ['Honey found in ancient Egyptian tombs, thousands of years old, was still edible.','Nature packed a lunch with no expiration date.'],
@@ -315,7 +322,7 @@ function getDailyFeed(offset = 0, date = new Date()) {
       groupConscience: GROUP_CONSCIENCE[day % GROUP_CONSCIENCE.length],
     },
     crossReferences: (CROSSREFS[verse.ref] || {}).refs || schedule.themeReferences,
-    crossReferenceTopics: (CROSSREFS[verse.ref] || {}).topics || schedule.themeReferenceTopics,
+    crossReferenceTopics: CROSSREFS[verse.ref] ? honestTopics(CROSSREFS[verse.ref].refs, CROSSREFS[verse.ref].topics) : schedule.themeReferenceTopics,
     crossReferenceSource: (CROSSREFS[verse.ref] || {}).source || 'monthly-theme-fallback',
     crossReferenceNote: 'Suggested cross-references \u2014 correlations for study; the verse above is exact KJV red-letter.',
     themeReferences: schedule.themeReferences,
